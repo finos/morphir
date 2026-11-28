@@ -1,0 +1,7 @@
+#!case bad-0006 Invalid hex bytes
+#!meta
+requires = ["ir.codec.v4.json.single.value"]
+
+#!in bad.bin --encoding hex
+ef zz 0
+#!end

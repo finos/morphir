@@ -1,0 +1,7 @@
+#!case bad-0002 External ref combined with inline content
+#!meta
+requires = ["ir.codec.v4.json.single.value"]
+
+#!in external.bin --ref assets/sample.bin
+unexpected inline body
+#!end

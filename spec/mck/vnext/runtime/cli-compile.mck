@@ -1,0 +1,75 @@
+#!markdown
+
+# MCK vNext Vertical Slice: Morphir CLI Compile Runtime
+
+Minimal Day-1 runtime slice exercising `morphir compile --json` via
+`spec/mck/drivers/cli-compile.js` against a single-module F# Morphir project.
+
+#!defaults
+driver = "../../drivers/cli-compile.js"
+irVersion = "4"
+
+#!case runtime-cli-0001 Compile minimal F# library to IR v4
+#!markdown
+Compiling a valid F# library with `morphir compile --json` exits `0`, emits a
+`completed` JSON-Lines event with `report.success == true`, and writes valid IR v4.
+
+#!meta
+requires = ["runtime.cli.compile-json"]
+
+#!in morphir.toml
+[project]
+name = "mck/cli-smoke"
+source_directory = "src"
+
+[frontend]
+language = "fsharp"
+
+[ir]
+format_version = 4
+#!end
+
+#!in src/Flags.fs
+namespace Mck.CliSmoke
+
+module Flags =
+    let ready : bool = true
+    let blocked : bool = false
+#!end
+
+#!expect ir.json --compare ir-semantic
+{
+  "formatVersion": 4,
+  "distribution": {
+    "Library": {
+      "packageName": "mck/cli-smoke",
+      "dependencies": {},
+      "def": {
+        "modules": {
+          "flags": {
+            "Public": {
+              "types": {},
+              "values": {
+                "ready": {
+                  "Public": {
+                    "inputTypes": [],
+                    "outputType": "morphir/SDK:basics#bool",
+                    "body": { "Literal": { "BoolLiteral": true } }
+                  }
+                },
+                "blocked": {
+                  "Public": {
+                    "inputTypes": [],
+                    "outputType": "morphir/SDK:basics#bool",
+                    "body": { "Literal": { "BoolLiteral": false } }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+#!end

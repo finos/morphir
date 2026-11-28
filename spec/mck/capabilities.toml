@@ -1,0 +1,238 @@
+# Unified MCK vNext Capability Vocabulary Registry (0.1.0-preview.1)
+#
+# Every capability identifier referenced in a .mck case's `requires` list MUST be
+# registered here or sit beneath a registered prefix in this registry.
+#
+# Namespaces:
+#   ir.codec.<major>.<profile>[.<layout>[.<node>]]   — IR binding codec support
+#   ir.feature.<area>[.<tag>]                        — IR semantic feature vocabulary (Decision 0002)
+#   mep.<line>.<surface>                             — MEP wire/session protocol surfaces
+#   ext.<role>.<ir.feature.*>                        — Extension directional IR role claims
+#   runtime.<kind>.<profile>[.<feature>]             — Morphir runtime/host surfaces
+
+contract_family_version = "0.1.0-preview.1"
+
+# -- IR Codecs ---------------------------------------------------------------
+
+[[capability]]
+id = "ir.codec.v3.json"
+namespace = "ir-codec"
+description = "IR v3 JSON codec support (single-file layout)."
+
+[[capability]]
+id = "ir.codec.v3.json.single.distribution"
+namespace = "ir-codec"
+description = "IR v3 JSON single-file Distribution codec."
+
+[[capability]]
+id = "ir.codec.v4.json"
+namespace = "ir-codec"
+description = "IR v4 JSON codec support across layouts and node kinds."
+
+[[capability]]
+id = "ir.codec.v4.json.single.name"
+namespace = "ir-codec"
+description = "IR v4 JSON single-file Name/Path/FQName codec."
+
+[[capability]]
+id = "ir.codec.v4.json.single.type"
+namespace = "ir-codec"
+description = "IR v4 JSON single-file Type expression codec."
+
+[[capability]]
+id = "ir.codec.v4.json.single.value"
+namespace = "ir-codec"
+description = "IR v4 JSON single-file Value expression codec."
+
+[[capability]]
+id = "ir.codec.v4.json.single.definition"
+namespace = "ir-codec"
+description = "IR v4 JSON single-file Definition and Specification codec."
+
+[[capability]]
+id = "ir.codec.v4.json.single.distribution"
+namespace = "ir-codec"
+description = "IR v4 JSON single-file Distribution and IRFile codec."
+
+[[capability]]
+id = "ir.codec.v4.json.tree"
+namespace = "ir-codec"
+description = "IR v4 JSON document-tree read and write support."
+
+[[capability]]
+id = "ir.codec.v4.yaml"
+namespace = "ir-codec"
+description = "IR v4 YAML codec support across layouts and node kinds."
+
+[[capability]]
+id = "ir.codec.v4.yaml.single.value"
+namespace = "ir-codec"
+description = "IR v4 YAML single-file Value expression codec."
+
+[[capability]]
+id = "ir.codec.v4.yaml.tree"
+namespace = "ir-codec"
+description = "IR v4 YAML document-tree read and write support."
+
+[[capability]]
+id = "ir.codec.v4.ion"
+namespace = "ir-codec"
+description = "IR v4 Ion codec support across layouts and node kinds."
+
+[[capability]]
+id = "ir.codec.v4.ion.single.value"
+namespace = "ir-codec"
+description = "IR v4 Ion single-file Value expression codec."
+
+[[capability]]
+id = "ir.codec.v4.ion.single.type"
+namespace = "ir-codec"
+description = "IR v4 Ion single-file Type expression codec."
+
+[[capability]]
+id = "ir.codec.v4.ion.tree"
+namespace = "ir-codec"
+description = "IR v4 Ion document-tree read and write support."
+
+# -- IR Semantic Features (Decision 0002) ------------------------------------
+
+[[capability]]
+id = "ir.feature.types"
+namespace = "ir-feature"
+description = "IR type expressions."
+
+[[capability]]
+id = "ir.feature.types.record"
+namespace = "ir-feature"
+description = "IR record type expressions."
+
+[[capability]]
+id = "ir.feature.types.variables"
+namespace = "ir-feature"
+description = "IR type variables and polymorphism."
+
+[[capability]]
+id = "ir.feature.values"
+namespace = "ir-feature"
+description = "IR value expressions."
+
+[[capability]]
+id = "ir.feature.values.bool"
+namespace = "ir-feature"
+description = "IR Boolean literal and constant value expressions."
+
+[[capability]]
+id = "ir.feature.values.pattern-match"
+namespace = "ir-feature"
+description = "IR pattern matching value expressions."
+
+[[capability]]
+id = "ir.feature.definitions.access"
+namespace = "ir-feature"
+description = "IR access-controlled type and value definitions."
+
+# -- MEP Protocol Surfaces ---------------------------------------------------
+
+[[capability]]
+id = "mep.0_1.lifecycle"
+namespace = "mep"
+description = "Legacy MEP 0.1 initialize, compile/generate, shutdown, and exit lifecycle."
+
+[[capability]]
+id = "mep.0_2.lifecycle"
+namespace = "mep"
+description = "MEP 0.2 describe, initialize, notifications, shutdown, and exit lifecycle."
+
+[[capability]]
+id = "mep.0_2.model-transport.json"
+namespace = "mep"
+description = "MEP 0.2 compileModel/generateModel with JSON model payloads."
+
+[[capability]]
+id = "mep.0_2.model-transport.ion"
+namespace = "mep"
+description = "MEP 0.2 compileModel/generateModel with rich Ion model payloads."
+
+[[capability]]
+id = "mep.0_2.model-access"
+namespace = "mep"
+description = "MEP 0.2 bounded model-access pagination and inspection."
+
+# -- Extension Directional IR Role Claims ------------------------------------
+
+[[capability]]
+id = "ext.frontend.ir.feature.types"
+namespace = "extension-role"
+description = "Frontend lowers IR type expressions."
+
+[[capability]]
+id = "ext.frontend.ir.feature.types.record"
+namespace = "extension-role"
+description = "Frontend lowers IR record type expressions."
+
+[[capability]]
+id = "ext.frontend.ir.feature.types.variables"
+namespace = "extension-role"
+description = "Frontend lowers IR type variables."
+
+[[capability]]
+id = "ext.frontend.ir.feature.values"
+namespace = "extension-role"
+description = "Frontend lowers IR value expressions."
+
+[[capability]]
+id = "ext.frontend.ir.feature.values.bool"
+namespace = "extension-role"
+description = "Frontend lowers IR Boolean constants and expressions."
+
+[[capability]]
+id = "ext.backend.ir.feature.types"
+namespace = "extension-role"
+description = "Backend accepts IR type expressions."
+
+[[capability]]
+id = "ext.backend.ir.feature.values"
+namespace = "extension-role"
+description = "Backend accepts IR value expressions."
+
+[[capability]]
+id = "ext.backend.ir.feature.values.bool"
+namespace = "extension-role"
+description = "Backend accepts IR Boolean expressions."
+
+[[capability]]
+id = "ext.transform.consumes.ir.feature.values.pattern-match"
+namespace = "extension-role"
+description = "Transform consumes pattern-matching IR value expressions."
+
+[[capability]]
+id = "ext.transform.emits.ir.feature.values"
+namespace = "extension-role"
+description = "Transform emits lowered IR value expressions."
+
+# -- Morphir Runtimes --------------------------------------------------------
+
+[[capability]]
+id = "runtime.wasm.extism-kernel-v1"
+namespace = "runtime"
+description = "WASM extension host supporting the extism-kernel-v1 execution profile."
+
+[[capability]]
+id = "runtime.wasm.extism-kernel-v1.metering"
+namespace = "runtime"
+description = "WASM host enforcing instruction/fuel budgets under extism-kernel-v1."
+
+[[capability]]
+id = "runtime.wasm.extism-kernel-v1.notifications"
+namespace = "runtime"
+description = "WASM host delivering MEP notifications to opting-in Extism guests."
+
+[[capability]]
+id = "runtime.cli.compile-json"
+namespace = "runtime"
+description = "Morphir CLI supporting `morphir compile --json` JSON-Lines reporting."
+
+[[capability]]
+id = "runtime.eval.v4.values"
+namespace = "runtime"
+description = "Morphir runtime evaluator for IR v4 value expressions."

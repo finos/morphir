@@ -1,0 +1,5 @@
+#!case bad-0003 External ref escapes kit root
+#!meta
+requires = ["runtime.wasm.extism-kernel-v1"]
+
+#!in guest.wasm --ref ../outside.wasm

@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>add-mck-vnext</title>
+<meta name="color-scheme" content="light dark">
+<style>
+:root { color-scheme: light dark; --bg: #fafafa; --fg: #18212f; --muted: #526071;
+  --line: #cbd5e1; --panel: #eef2f6; --link: #075caa; --ok: #1f7a4d; --stop: #b3261e; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #111827; --fg: #e5e7eb; --muted: #b0bdce;
+    --line: #475569; --panel: #1e293b; --link: #8cc8ff; --ok: #6fd3a0; --stop: #ff9a92; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg);
+  font: 1rem/1.6 system-ui, sans-serif; }
+main { max-width: 70rem; margin: auto; padding: clamp(1rem, 4vw, 3rem); }
+h1, h2, h3 { line-height: 1.25; overflow-wrap: anywhere; }
+h2 { margin-top: 2rem; border-bottom: 1px solid var(--line); padding-bottom: .4rem; }
+a { color: var(--link); }
+a:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+.meta { color: var(--muted); }
+.toc, pre, details { background: var(--panel); border: 1px solid var(--line);
+  border-radius: .4rem; padding: 1rem; }
+code { font-family: ui-monospace, monospace; overflow-wrap: anywhere; }
+pre { overflow-x: auto; } pre code { overflow-wrap: normal; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid var(--line); padding: .6rem; text-align: left;
+  overflow-wrap: anywhere; vertical-align: top; }
+.table-wrap { overflow-x: auto; }
+figure { margin: 1.5rem 0; overflow-x: auto; }
+figcaption { color: var(--muted); font-size: .95rem; margin-top: .4rem; }
+svg { display: block; width: 100%; max-width: 100%; min-width: 640px; height: auto; }
+svg text { fill: var(--fg); font: 13px system-ui, sans-serif; }
+svg .box { fill: var(--panel); stroke: var(--line); stroke-width: 1.5; }
+svg .edge { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+svg .small { font-size: 11.5px; fill: var(--muted); }
+svg .ok { stroke: var(--ok); }
+svg .stop { stroke: var(--stop); }
+@media print { main { max-width: none; padding: 0; } pre, tr { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<main>
+<h1>add-mck-vnext</h1>
+<p class="meta">OpenSpec design | 28 November 2026 | Proposed (commands, contract fields and directives below are proposals, not shipped interfaces)</p>
+<p><a href="proposal.md">Proposal</a> · <a href="tasks.md">Implementation tasks</a> ·
+<a href="specs/mck/case-format/spec.md">Case format</a> ·
+<a href="specs/mck/contract-and-capabilities/spec.md">Contract &amp; capabilities</a> ·
+<a href="specs/mck/execution-and-verification/spec.md">Execution &amp; verification</a> ·
+<a href="specs/mck/html-rendering/spec.md">HTML rendering</a></p>
+
+<nav class="toc" aria-label="Contents">
+<ol>
+<li><a href="#context">Context and evidence</a></li>
+<li><a href="#goals">Goals and non-goals</a></li>
+<li><a href="#decisions">Two journeys and the decisions along them</a></li>
+<li><a href="#risks">Risks and trade-offs</a></li>
+<li><a href="#migration">Migration plan</a></li>
+<li><a href="#open-questions">Open questions</a></li>
+</ol>
+</nav>
+
+<h2 id="context">Context and evidence</h2>
+<p>See <a href="proposal.md">proposal.md</a> for motivation. The table below records the observed repository state that constrains this design.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Where</th><th>Observed</th><th>Implication for MCK vNext</th></tr></thead>
+<tbody>
+<tr><td><code>ecosystem/morphir-rust/crates/morphir-mck-adapter</code></td>
+<td>~4,300 lines of Rust across six separate NDJSON adapter protocols (IR v1/v2, Package draft.1/draft.2/draft.3-mvp, Metadata, Node-Address), with ~500 lines in <code>protocol.rs</code> just for strict IR framing and diagnostic projection.</td>
+<td>Forcing stateless library bindings to run stateful JSON-over-stdio servers is the primary onboarding bottleneck.</td></tr>
+<tr><td><code>ecosystem/morphir-rust/umbrella-tools/crates/morphir-mck</code> &amp; <code>ecosystem/morphir-dotnet/src/Morphir.Mck</code></td>
+<td>Ten compiled per-suite engines split across Rust and .NET (IR, Package, Local Registry, MEP MoonBit/Python/Generic, Workbench drafts 1–29, WASM Host, Bounded Generation), plus bespoke JSON imperative DSLs for stateful steps.</td>
+<td>Compiling a new runner engine per protocol does not scale. Stateful protocol orchestration belongs in versioned, hashed scripts over a small fixed set of host primitives.</td></tr>
+<tr><td><code>ecosystem/morphir-dotnet/src/Morphir.Extensions.Wasm/WasmEngine.cs</code></td>
+<td><code>WasmEngine</code> explicitly refuses to initialize on Windows x64 (<code>win_x64_trap_unsupported</code>, issue #609), and Linux musl has no WASM runtime support.</td>
+<td>The embedded MCK scripting engine <strong>cannot</strong> depend on Wasmtime; it must be pure managed .NET so <code>morphir mck</code> works on every supported platform and offering (including Native AOT on Windows x64 and Linux musl).</td></tr>
+<tr><td><code>ecosystem/morphir-dotnet/Directory.Packages.props</code></td>
+<td>Already includes <code>Markdig 1.6.0</code>, <code>CsToml 1.8.6</code>, <code>Eleven19.IonDotnet 0.1.4</code>, <code>YamlDotNet 16.3.0</code>, <code>Semver 3.0.0</code>, <code>Wasmtime 50.0.1</code>, and built-in <code>Morphir.Frontend.FSharp</code>. Primary CLI ships as Native AOT with zero trim/AOT warnings.</td>
+<td>F# Morphir contracts compile natively with zero extra toolchain; offline HTML rendering via <code>Markdig</code> needs no new dependency; any embedded JS engine must preserve Native AOT cleanliness.</td></tr>
+<tr><td><code>spec/mep/contract/morphir.toml</code> &amp; <code>kb/.../0004-the-mck-runner-moves-to-the-dotnet-host.md</code></td>
+<td>MEP already treats a Morphir model as its normative contract source of truth; Decision 0004 places all new runner code in <code>finos/morphir-dotnet</code> and keeps runner-neutral rules, schemas, and kits in <code>finos/morphir</code>.</td>
+<td><code>spec/mck/contract/</code> follows the same Morphir-first contract pattern in F#, while <code>finos/morphir-dotnet</code> owns runner execution.</td></tr>
+</tbody></table></div>
+
+<h2 id="goals">Goals and non-goals</h2>
+<p><strong>Goals:</strong></p>
+<ul>
+<li>Cut library-binding onboarding from a multi-thousand-line custom RPC daemon to a ~25-line native test loop reading materialized files and emitting raw observations.</li>
+<li>Eliminate per-protocol compiled runner sprawl by expressing stateful MEP, extension, and runtime suites as small, hashed JavaScript driver scripts over six bounded .NET host primitives.</li>
+<li>Unify IR codec, IR semantic feature, MEP/extension, and runtime capabilities under one hierarchical <code>{ include, exclude }</code> vocabulary with two-way claim verification.</li>
+<li>Author the normative MCK contract family (<code>0.1.0-preview.1</code>) as an F# Morphir model in <code>finos/morphir</code> rather than hand-maintained JSON Schemas.</li>
+<li>Render any <code>.mck</code> file or kit directory (with or without a verified <code>report.json</code>) to standalone, safe, offline HTML.</li>
+</ul>
+<p><strong>Non-goals:</strong></p>
+<ul>
+<li>Retiring or modifying existing delegated Rust <code>morphir-mck</code> gates in this change (existing IR, package, and workbench gates stay untouched until separate parity/cutover changes).</li>
+<li>Replacing MEP wire framing or breaking published extension bundles.</li>
+<li>Requiring cryptographic supply-chain attestation (signatures, hardware sandboxing) on Day 1; corpus SHA-256 digests and observation/verdict separation remain mandatory, while signatures stay composable add-ons.</li>
+<li>Moving pinned ecosystem submodules as part of this planning change.</li>
+</ul>
+
+<h2 id="decisions">Two journeys and the decisions along them</h2>
+<p>Two worked journeys run through every decision below:</p>
+<ol>
+<li><strong>Journey A (Library binding):</strong> A maintainer connects a Python or Rust IR library to <code>spec/mck/ir/values.mck</code>, claiming <code>ir.codec.v4.json</code> and <code>ir.codec.v4.ion.single.value</code>, running case <code>values-0002</code> (canonical spelling) and <code>values-0099</code> (raw UTF-8 BOM rejection).</li>
+<li><strong>Journey B (Extension &amp; runtime):</strong> A maintainer qualifies an extension binary against <code>spec/mck/mep/frontend-bool.mck</code> (<code>ext-values-0001</code>) and a WASM host against <code>spec/mck/runtime/wasm-bounds.mck</code> (<code>wasm-bounds-0001</code>) directly over their real protocols, then renders an offline HTML report.</li>
+</ol>
+
+<figure>
+<svg viewBox="0 0 820 330" role="img" aria-labelledby="flow-title flow-desc">
+<title id="flow-title">MCK vNext architecture and two connection paths</title>
+<desc id="flow-desc">finos/morphir owns the F# Morphir contract model, capability vocabulary, .mck cases, and hashed JS drivers. finos/morphir-dotnet runs prepare for library bindings and run with an embedded JS driver for extensions and runtimes. Both emit raw observations that verify grades independently before render generates offline HTML.</desc>
+<rect class="box" x="20" y="16" width="780" height="58" rx="6"/>
+<text x="410" y="40" text-anchor="middle">finos/morphir (runner-neutral authority)</text>
+<text class="small" x="410" y="60" text-anchor="middle">spec/mck/contract/ (F# Morphir model, 0.1.0-preview.1) · capability vocabulary · *.mck cases · drivers/*.js · fixtures/</text>
+
+<path class="edge" d="M 220 74 L 220 106"/>
+<path class="edge" d="M 600 74 L 600 106"/>
+
+<rect class="box" x="20" y="106" width="370" height="86" rx="6"/>
+<text x="205" y="130" text-anchor="middle">Journey A: Library Bindings (Inverted Control)</text>
+<text class="small" x="205" y="150" text-anchor="middle">1. morphir mck prepare → path-only index.json + raw in/</text>
+<text class="small" x="205" y="168" text-anchor="middle">2. ~25-line native test (cargo/pytest/bun/dotnet)</text>
+<text class="small" x="205" y="184" text-anchor="middle">3. writes actual/ + observations.json (no #!expect seen)</text>
+
+<rect class="box" x="430" y="106" width="370" height="86" rx="6"/>
+<text x="615" y="130" text-anchor="middle">Journey B: Extensions &amp; Runtimes (Embedded JS)</text>
+<text class="small" x="615" y="150" text-anchor="middle">1. morphir mck run --target &lt;exe|wasm&gt;</text>
+<text class="small" x="615" y="168" text-anchor="middle">2. Jint host executes drivers/*.js over real MEP/WASM/CLI</text>
+<text class="small" x="615" y="184" text-anchor="middle">3. writes actual/ + observations.json (no #!expect seen)</text>
+
+<path class="edge" d="M 205 192 L 205 224 L 330 224"/>
+<path class="edge" d="M 615 192 L 615 224 L 490 224"/>
+
+<rect class="box ok" x="250" y="210" width="320" height="50" rx="6"/>
+<text x="410" y="232" text-anchor="middle">morphir mck verify (independent grader)</text>
+<text class="small" x="410" y="250" text-anchor="middle">reloads hashed kit + #!expect → grades claims → report.json</text>
+
+<path class="edge" d="M 410 260 L 410 282"/>
+<path class="edge" d="M 760 74 L 760 302 L 610 302"/>
+
+<rect class="box" x="210" y="282" width="400" height="40" rx="6"/>
+<text x="410" y="307" text-anchor="middle">morphir mck render (Markdig, .DisableHtml()) → offline HTML</text>
+</svg>
+<figcaption>Figure 1: Both connection paths converge on raw observations and one independent verifier; <code>render</code> consumes either the kit alone (living spec) or kit + <code>report.json</code> (conformance overlay).</figcaption>
+</figure>
+
+<h3 id="rep-1">REP-1. Ownership split between <code>finos/morphir</code> and <code>finos/morphir-dotnet</code></h3>
+<p><strong>Constraint:</strong> Decision 0004 places all new shared MCK runner code in <code>finos/morphir-dotnet</code> while keeping specifications, contracts, cases, and expected results runner-neutral in <code>finos/morphir</code>.</p>
+<p><strong>Decision:</strong> <code>finos/morphir</code> owns the Morphir contract model (<code>spec/mck/contract/</code>), the capability vocabulary registry (<code>spec/mck/capabilities.toml</code>), the <code>.mck</code> format specification, reusable protocol driver scripts (<code>spec/mck/drivers/</code>), and all <code>.mck</code> suites and fixtures. <code>finos/morphir-dotnet</code> owns the parser, checker, preparer, embedded JS runtime + bounded host primitives, verifier, and HTML renderer under <code>Morphir.Conformance</code> and <code>Morphir.Mck</code>, wired into <code>morphir mck</code> without touching existing delegated Rust commands.</p>
+<p><strong>Alternatives considered:</strong> Putting driver scripts inside <code>finos/morphir-dotnet</code> (rejected: forces a CLI rebuild whenever a protocol test scenario changes and breaks runner neutrality); building a new TypeScript CLI in <code>finos/morphir</code> (rejected: reintroduces a Node/Bun runtime dependency and contradicts Decision 0004).</p>
+
+<h3 id="con-1">CON-1. F# Morphir model as the normative contract source of truth</h3>
+<p><strong>Constraint:</strong> Maintaining parallel hand-written JSON Schemas, Rust structs, TypeScript types, and F# types caused constant drift across six adapter protocols. At the same time, CLI Decision 0004 requires every document in a versioned family to carry a <code>$schema</code> URL (<code>https://morphir.finos.org/schemas/mck/0.1.0-preview.1/&lt;file&gt;.schema.json</code>) matched exactly for prereleases.</p>
+<p><strong>Decision:</strong> Author the entire MCK vNext contract family (<code>0.1.0-preview.1</code>) as an F# Morphir model at <code>spec/mck/contract/</code> (<code>morphir.toml</code> with <code>language = "fsharp"</code>, modules <code>Mck.Document</code>, <code>Mck.Capabilities</code>, <code>Mck.Workspace</code>, <code>Mck.Report</code>). Because <code>finos/morphir-dotnet</code> embeds <code>Morphir.Frontend.FSharp</code> natively, the contract compiles to canonical Morphir IR with zero external toolchain, and <code>finos/morphir-dotnet</code> can consume the same domain types directly. Published JSON Schemas under <code>website/static/schemas/mck/0.1.0-preview.1/</code> are <em>derived projections</em> checked for drift against the Morphir IR in CI—never hand-authored as a competing source of truth.</p>
+<pre><code class="language-toml"># spec/mck/contract/morphir.toml
+[project]
+name = "morphir/mck"
+source_directory = "src"
+
+[frontend]
+language = "fsharp"</code></pre>
+<p><strong>Alternatives considered:</strong> Hand-authored JSON Schema as authority (rejected: loses ADT exhaustiveness and forces duplicate hand-maintained types in every language); Gleam contract matching <code>spec/mep/contract/</code> (rejected by user preference in favor of F#, which compiles natively inside the .NET host without the external Gleam WASM frontend); Elm (rejected: less direct ergonomics with the .NET runner implementation).</p>
+
+<h3 id="cap-1">CAP-1. Unified hierarchical <code>{ include, exclude }</code> capability vocabulary</h3>
+<p><strong>Constraint:</strong> Today four distinct capability shapes exist (IR <code>protocol.schema.json</code> + <code>profileLimits</code>, Package/Workbench capabilities, MEP <code>describe</code>/<code>initialize</code>, and Decision 0002's planned IR feature sets).</p>
+<p><strong>Decision:</strong> Define one parent-owned, dot-separated capability ID tree across four namespaces: <code>ir.codec.*</code>, <code>ir.feature.*</code>, <code>mep.*</code> / <code>ext.&lt;role&gt;.&lt;ir.feature.*&gt;</code>, and <code>runtime.*</code>. A target declares a single <code>CapabilityClaimSet { include: CapabilityId list; exclude: CapabilityId list }</code>. Matching is pure dot-segment prefix logic: <code>r</code> is claimed iff some prefix of <code>r</code> is in <code>include</code> and no prefix of <code>r</code> is in <code>exclude</code>.</p>
+<p>In Journey A, claiming <code>include = ["ir.codec.v4.json", "ir.codec.v4.ion.single.value"]</code> cleanly selects all v4 JSON cases plus only v4 Ion single-file <code>Value</code> cases—eliminating <code>profileLimits</code> completely. In Journey B, a deterministic projection function maps an extension's existing MEP <code>describe</code> response (including Decision 0002 <code>lowers</code>/<code>accepts</code>) into the exact same <code>{ include, exclude }</code> structure.</p>
+<p><strong>Alternatives considered:</strong> Keeping per-suite capability objects (rejected: multiplies schema and runner code); flat capability tag sets without hierarchy (rejected: forces bindings to enumerate dozens of individual node/feature tags instead of claiming <code>ir.codec.v4.json</code> with targeted exclusions).</p>
+
+<h3 id="fmt-1">FMT-1. Directive-based <code>.mck</code> format with per-directive whitespace modes</h3>
+<p><strong>Constraint:</strong> JSON cannot cleanly represent multiline YAML/Ion/source code, raw binary (<code>.ionb</code>, <code>.wasm</code>), or invalid UTF-8 without escaping/base64 noise. Standard <code>txtar</code> uses <code>-- ... --</code> dividers, which collide with Elm comments (<code>-- Helpers --</code>), and holds only one case per file.</p>
+<p><strong>Decision:</strong> Adopt a Polyglot-Notebook-inspired closed set of eight <code>#!</code> directives at column 0: <code>#!defaults</code>, <code>#!case</code>, <code>#!markdown</code>, <code>#!meta</code>, <code>#!in</code>, <code>#!expect</code>, <code>#!script</code>, and optional <code>#!end</code>. Unix shebangs (<code>#!/...</code>) never match a keyword and pass through untouched. Unknown <code>#!&lt;word&gt;</code> lines fail loudly so typos cannot silently leak into payloads.</p>
+<p>Each directive declares one of three whitespace modes upfront in the parser's directive table:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Mode</th><th>Directives</th><th>Whitespace &amp; newline rule</th></tr></thead>
+<tbody>
+<tr><td><strong>Prose</strong></td><td><code>#!case</code>, <code>#!markdown</code></td><td>Trims leading/trailing blank lines; multi-paragraph Markdown breathes naturally. Strictly non-executable—never extracts cases or inputs from Markdown code fences.</td></tr>
+<tr><td><strong>Structured / Code</strong></td><td><code>#!defaults</code>, <code>#!meta</code>, <code>#!script</code></td><td>Whitespace-insensitive TOML or JS; outer blank lines ignored.</td></tr>
+<tr><td><strong>Exact payload</strong></td><td><code>#!in</code>, <code>#!expect</code></td><td>Starts on the immediately following line and preserves every line verbatim. Optional <code>#!end</code> closes a block early so authors can leave blank lines between blocks without polluting payload bytes.</td></tr>
+</tbody></table></div>
+<p>Worked example from Journey A (<code>spec/mck/ir/values.mck</code>):</p>
+<pre><code class="language-toml">#!defaults
+requires = ["ir.codec.v4.json", "ir.codec.v4.ion.single.value"]
+op = "ir.canonical"
+node = "Value"
+
+#!case values-0002 Variable spelling
+#!markdown
+A bare variable reference in v4 IR.
+
+#!in value.ion
+x
+#!end
+
+#!expect canonical.json --compare exact
+{ "Variable": "x" }
+#!end
+
+#!case values-0099 Reject UTF-8 BOM
+#!meta
+requires = ["ir.codec.v4.json.single.value"]
+op = "ir.decode"
+
+#!in input.json --encoding hex
+ef bb bf 7b 7d
+#!end
+
+#!expect diagnostic.json --compare diagnostic
+{ "code": "invalid_utf8_bom", "stage": "syntax" }
+#!end</code></pre>
+<p>Modifiers on <code>#!in</code>/<code>#!expect</code> handle all non-trivial byte cases: <code>--encoding hex</code>, <code>--ref &lt;relative-path&gt;</code> (confined to kit root; incompatible with inline body), <code>--eol lf|crlf</code>, <code>--no-eof-newline</code>, <code>--end &lt;marker&gt;</code> (when a payload literally contains a <code>#!</code> directive line), and <code>--compare exact|json|ir-semantic|ion|diagnostic</code>.</p>
+<p><strong>Alternatives considered:</strong> Pure JSON cases (rejected: terrible multiline diffs and no raw binary); pure Gherkin (rejected: awkward for arbitrary multi-file binary fixtures and heavy parser burden); Ion-only case container (rejected: forces every Day-1 JSON-only binding or reviewer to understand Ion syntax just to read cases); one-directory-per-case for all 700 IR scalars (rejected: NTFS file-count bloat in git).</p>
+
+<h3 id="exe-1">EXE-1. Inverted control (<code>prepare</code> → native test → <code>verify</code>) for library bindings</h3>
+<p><strong>Constraint:</strong> Language bindings are libraries, not RPC servers. Requiring them to parse <code>.mck</code> files or run a stateful NDJSON daemon creates unnecessary onboarding tax.</p>
+<p><strong>Decision:</strong> Split execution into three clean steps for library bindings:</p>
+<ol>
+<li><code>morphir mck prepare --kit &lt;dir&gt; --claims &lt;claims.toml&gt; --out &lt;work&gt;</code> validates the kit, computes its SHA-256 digest, filters to claimed cases, and writes <code>&lt;work&gt;/index.json</code> (metadata + relative file paths only) and raw materialized files/trees under <code>&lt;work&gt;/in/&lt;caseId&gt;/...</code>. All <code>#!expect</code> data is excluded.</li>
+<li>The binding runs a ~25-line test in its own native runner (<code>cargo test</code>, <code>pytest</code>, <code>bun test</code>, <code>dotnet test</code>), reading <code>index.json</code> and raw bytes from <code>in/</code>, calling the library in-process, writing multiline/binary/tree outputs to <code>&lt;work&gt;/actual/&lt;caseId&gt;/...</code>, and recording <code>&lt;work&gt;/observations.json</code>.</li>
+<li><code>morphir mck verify --kit &lt;dir&gt; --work &lt;work&gt; --report report.json</code> independently reloads the kit, verifies the digest and complete inventory, grades every observation against <code>#!expect</code>, and emits <code>report.json</code>.</li>
+</ol>
+<p>An optional convenience flag (<code>morphir mck run --kit ... --claims ... --exec "cargo test --test mck"</code>) may chain <code>prepare</code> → command → <code>verify</code> for single-command local runs while keeping the underlying contract purely file-based.</p>
+<p><strong>Failure &amp; recovery:</strong> Missing required cases, duplicate IDs, kit digest mismatch, or any <code>actual/</code> path traversal fail <code>verify</code> with exit 1 and actionable diagnostics. Leaving <code>&lt;work&gt;</code> on disk lets developers run plain <code>diff</code> between expected and actual outputs.</p>
+<p><strong>Alternatives considered:</strong> One unified JSON-RPC adapter protocol (rejected: still forces every binding to build/ship a daemon binary and handle framing/timeouts); WIT/WASM-only bindings (rejected: leaves out JVM/Scala and native-runtime testing, though WASM targets remain supported via Journey B).</p>
+
+<h3 id="drv-1">DRV-1. Embedded JavaScript driver (<code>Jint</code> primary, <code>Lua-CSharp</code> fallback) + six bounded host primitives</h3>
+<p><strong>Constraint:</strong> Stateful protocol suites (Journey B: MEP extension lifecycle/round-trip compilation, WASM host bounds, CLI workflows) require loops, branching on peer responses, and multi-process orchestration. The scripting engine must run inside the <code>finos/morphir-dotnet</code> Native AOT executable on <strong>all six supported platforms including Windows x64 and Linux musl</strong>.</p>
+<p><strong>Decision:</strong> Embed <strong>Jint</strong> (pure managed C# ES2023+ interpreter) in <code>Morphir.Conformance</code> / <code>Morphir.Mck</code> with CLR reflection strictly disabled (<code>AllowClr</code> off) and all host primitives bound explicitly via <code>JsObject</code> + <code>ClrFunction</code> delegates. Enforce Jint's built-in <code>MaxStatements</code>, <code>TimeoutInterval</code>, <code>LimitMemory</code>, <code>LimitRecursion</code>, and <code>CancellationToken</code> bounds. Task 1.1 executes an explicit Native AOT publish smoke check on all target profiles; if Jint produces unresolvable IL2xxx/IL3xxx AOT warnings, fall back cleanly to <strong>Lua-CSharp</strong> (pure managed, AOT-first) without changing the host primitive contract.</p>
+<p>The engine exposes exactly six bounded namespaces on <code>ctx</code>:</p>
+<ul>
+<li><code>ctx.meta</code> / <code>ctx.kit</code>: read <code>#!meta</code> and materialize <code>#!in</code> into a sandbox (<strong>never</strong> exposes <code>#!expect</code>).</li>
+<li><code>ctx.sandbox</code>: confined temp directories, byte read/write, deterministic tree digests; rejects symlinks and <code>..</code> escapes.</li>
+<li><code>ctx.process</code>: explicit no-shell subprocess spawning with deadlines, stderr cap, OS job-object / process-group cleanup, and line / Content-Length / raw-byte I/O.</li>
+<li><code>ctx.mep</code>: thin Content-Length JSON-RPC 2.0 helper reusing <code>Morphir.Mep</code> (and in-process <code>WasmChannel</code> when <code>--wasm</code> is selected on platforms where Wasmtime is available).</li>
+<li><code>ctx.target</code>: caller-supplied target descriptor (<code>exec</code> or <code>wasm</code>, path, ordered args).</li>
+<li><code>ctx.observe(name, value)</code> / <code>ctx.actual.writeBytes(relPath, bytes)</code>: append raw observations for <code>verify</code>.</li>
+</ul>
+<p>Driver scripts live in <code>finos/morphir</code> under <code>spec/mck/drivers/</code> and are hashed into the kit digest alongside <code>.mck</code> files and fixtures. Every script is read-only and has zero ambient filesystem, network, or environment access.</p>
+<p><strong>Failure &amp; recovery:</strong> Driver timeout, statement-limit exhaustion, uncaught script exception, or target subprocess hang terminates the script and reaps the subprocess tree, records a bounded error observation, and exits 1.</p>
+<p><strong>Alternatives considered:</strong> <strong>QuickJS-on-Wasmtime</strong> (rejected after inspecting <code>WasmEngine.cs</code>: Wasmtime is disabled on Windows x64 due to CET trap issue #609 and unsupported on Linux musl, and introduces linear-memory marshalling + sync-only host callbacks); <strong>external Bun/Node runner</strong> (rejected: reintroduces external JS runtime install and violates Decision 0004); <strong>declarative JSON step DSL</strong> (rejected: recreates an ad-hoc programming language like Package draft.3's barrier schedule).</p>
+
+<h3 id="ver-1">VER-1. Independent grading, built-in comparators, and two-way claim rollups</h3>
+<p><strong>Constraint:</strong> Driver scripts and binding harnesses must never compute pass/fail verdicts, and comparison semantics (exact bytes vs. JSON structure vs. IR semantic equivalence vs. Ion vs. diagnostics) should be shared and deterministic rather than re-coded per script.</p>
+<p><strong>Decision:</strong> <code>morphir mck verify</code> is the sole adjudicator. It reloads the kit from disk, checks the kit digest (covering <code>.mck</code> files, referenced fixtures, and <code>drivers/*.js</code>), validates <code>observations.json</code> against the <code>0.1.0-preview.1</code> contract, grades each case using the built-in comparator named by <code>--compare</code> (<code>exact</code>, <code>json</code>, <code>ir-semantic</code>, <code>ion</code>, <code>diagnostic</code>), and rolls verdicts up the capability tree. Required failures or omissions mark the capability unqualified (over-claim, exit 1). With <code>--check-underclaims</code>, passing unclaimed cases record <code>under-claim</code> so stale exclusions surface in CI.</p>
+
+<h3 id="rnd-1">RND-1. Pure-AST offline HTML rendering with <code>Markdig</code></h3>
+<p><strong>Constraint:</strong> Reviewers and implementors want readable living specs and rich failure reports offline without running a web server or leaking raw HTML/scripts from hostile test fixtures.</p>
+<p><strong>Decision:</strong> Add <code>morphir mck render &lt;file-or-dir&gt; [--report report.json] --output &lt;file.html&gt;</code> as a pure consumer of the parsed <code>MckDocument</code> AST and optional validated <code>report.json</code>. Use <code>Markdig</code> (already in <code>Directory.Packages.props</code>) configured with <code>.DisableHtml()</code> to render <code>#!markdown</code> blocks, and HTML-escape every case ID, metadata value, payload, observation, diagnostic, and unified diff. Embed inline CSS supporting light/dark mode and a capability-tag filter/index with zero remote requests. Write atomically and refuse to overwrite any input file or the JSON report. Rendering a valid failing report exits 0; <code>report.json</code> remains the sole authoritative artifact.</p>
+
+<h2 id="risks">Risks and trade-offs</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Risk</th><th>Mitigation</th></tr></thead>
+<tbody>
+<tr><td><strong>Jint Native AOT compatibility:</strong> Jint uses internal features that could trigger trim/AOT warnings if CLR interop or reflection paths are reached.</td><td>Task 1.1 runs a dedicated Native AOT publish check (<code>PublishAot=true</code>, <code>TreatWarningsAsErrors=true</code>) with explicit <code>JsObject</code>/<code>ClrFunction</code> bindings before building suites; <code>Lua-CSharp</code> is pre-designated as the fallback behind the same host primitive interface.</td></tr>
+<tr><td><strong>Morphir F# → JSON Schema derivation gap:</strong> Morphir's JSON Schema generator may not yet emit every JSON Schema feature needed for published <code>$schema</code> URLs on Day 1.</td><td>Keep <code>spec/mck/contract/</code> (F# Morphir model + compiled IR) as the normative source of truth and validate derived schemas under <code>website/static/schemas/mck/0.1.0-preview.1/</code> with a deterministic structural drift check in CI until automated generation covers 100% of the family.</td></tr>
+<tr><td><strong>Two MCK runners exist during transition:</strong> Legacy Rust <code>morphir-mck</code> gates and new .NET MCK vNext commands coexist while suites migrate.</td><td>Keep CLI subcommand routing clean and explicit, document scope boundaries in <code>spec/mck/README.md</code>, and retire each legacy Rust suite only after an explicit parity check in a follow-up change.</td></tr>
+<tr><td><strong>Scripted driver non-determinism or escape:</strong> A poorly written driver script could rely on wall-clock time or leak host state.</td><td>Expose zero ambient env/FS/network APIs to scripts, enforce statement/memory/time limits, and hash all <code>drivers/*.js</code> into the kit digest so every reviewed kit pins its exact driver bytes.</td></tr>
+<tr><td><strong>Materialized file count on Windows NTFS:</strong> Preparing hundreds of small IR cases creates many files in a scratch workspace.</td><td><code>prepare</code> materializes only cases matching the target's claimed capabilities into a git-ignored scratch directory, keeping git trees compact while preserving exact raw bytes per case.</td></tr>
+</tbody></table></div>
+
+<h2 id="migration">Migration plan</h2>
+<ol>
+<li><strong>Phase 1 (Foundation &amp; vertical slices — this change):</strong> Land the Morphir F# contract model, capability vocabulary, <code>.mck</code> format spec, and three small Day-1 vertical slices (IR values/BOM, MEP bool frontend capability check, and CLI/WASM runtime bounds) in <code>finos/morphir</code>, alongside the .NET runner implementation (<code>check</code>, <code>prepare</code>, <code>run</code>, <code>verify</code>, <code>render</code>) in <code>finos/morphir-dotnet</code>. Existing Rust <code>morphir-mck</code> gates stay unchanged.</li>
+<li><strong>Phase 2 (Binding &amp; suite adoption — follow-up changes):</strong> Add inverted-control native test loops (~25 LOC each) for TypeScript, Rust, .NET, and MoonBit bindings; migrate IR, MEP generic guest, and WASM host corpora to <code>.mck</code> and prove parity against existing reports.</li>
+<li><strong>Phase 3 (Retirement — follow-up change):</strong> Retire legacy bespoke NDJSON adapter daemons and delegated Rust <code>morphir-mck</code> suites once parity gates pass across all supported platforms.</li>
+</ol>
+<p><strong>Rollback:</strong> Because Phase 1 adds purely additive artifacts alongside existing delegated gates, rollback is simply reverting the new commands/specs with zero impact on existing CI.</p>
+
+<h2 id="open-questions">Open questions</h2>
+<ul>
+<li><strong>Editor syntax highlighting package:</strong> Whether to ship a small TextMate grammar (<code>.tmLanguage.json</code>) for <code>.mck</code> files (highlighting <code>#!markdown</code>, <code>#!meta</code> TOML, and language-specific <code>#!in</code> extensions) in a follow-up developer-experience task once the format stabilizes past <code>0.1.0-preview.1</code>.</li>
+<li><strong>Signed qualification receipts:</strong> How optional cryptographic signatures (publisher/CI attestation) wrap <code>report.json</code> once publisher-authenticity policy is finalized (per beta.10 Q3).</li>
+</ul>
+
+</main>
+</body>
+</html>

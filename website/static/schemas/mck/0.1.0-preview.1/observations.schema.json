@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://morphir.finos.org/schemas/mck/0.1.0-preview.1/observations.schema.json",
+  "title": "MCK vNext observations handoff (0.1.0-preview.1)",
+  "description": "Derived projection of Morphir.Mck.Workspace.ObservationsDocument from spec/mck/contract/.",
+  "type": "object",
+  "required": ["$schema", "kitDigest", "target", "claims", "records"],
+  "properties": {
+    "$schema": {
+      "const": "https://morphir.finos.org/schemas/mck/0.1.0-preview.1/observations.schema.json"
+    },
+    "kitDigest": {
+      "type": "string",
+      "pattern": "^sha256-[0-9a-f]{64}$"
+    },
+    "target": {
+      "$ref": "#/$defs/targetIdentity"
+    },
+    "claims": {
+      "$ref": "https://morphir.finos.org/schemas/mck/0.1.0-preview.1/claims.schema.json"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/observationRecord"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "targetIdentity": {
+      "type": "object",
+      "required": ["kind", "name", "arguments"],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": ["library-binding", "executable", "wasm-module"]
+        },
+        "name": { "type": "string", "minLength": 1 },
+        "path": { "type": ["string", "null"] },
+        "arguments": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "observedDiagnostic": {
+      "type": "object",
+      "required": ["code", "message"],
+      "properties": {
+        "code": { "type": "string", "minLength": 1 },
+        "stage": { "type": ["string", "null"] },
+        "cursor": { "type": ["string", "null"] },
+        "message": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "observedEvent": {
+      "type": "object",
+      "required": ["name", "payloadJson"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "payloadJson": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "observationRecord": {
+      "type": "object",
+      "required": ["caseId", "status", "diagnostics", "events"],
+      "properties": {
+        "caseId": { "type": "string", "minLength": 1 },
+        "status": {
+          "type": "string",
+          "enum": ["ok", "error", "timeout", "sandbox-refused"]
+        },
+        "outputPath": { "type": ["string", "null"] },
+        "outputDir": { "type": ["string", "null"] },
+        "diagnostics": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/observedDiagnostic" }
+        },
+        "events": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/observedEvent" }
+        },
+        "errorMessage": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    }
+  }
+}

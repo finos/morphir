@@ -1,0 +1,72 @@
+#!markdown
+
+# MCK vNext Vertical Slice: MEP Frontend Boolean Lowering
+
+Minimal Day-1 extension capability slice exercising real MEP JSON-RPC 2.0 via
+`spec/mck/drivers/mep-compile.js` and capability projection from `describe`.
+
+#!defaults
+driver = "../../drivers/mep-compile.js"
+irVersion = "4.0.0"
+
+#!case ext-values-0001 Lower boolean constants
+#!markdown
+A frontend claiming `mep.0_2.model-transport.json` and
+`ext.frontend.ir.feature.values.bool` lowers two public Boolean constants
+(`ready = true`, `blocked = false`) into a v4 Library distribution.
+
+#!meta
+requires = ["mep.0_2.lifecycle", "mep.0_2.model-transport.json", "ext.frontend.ir.feature.values.bool"]
+
+#!in morphir.toml
+[project]
+name = "mck/generic"
+
+[frontend]
+language = "python"
+#!end
+
+#!in main.py
+def ready() -> bool:
+    return True
+
+def blocked() -> bool:
+    return False
+#!end
+
+#!expect ir.json --compare ir-semantic
+{
+  "formatVersion": 4,
+  "distribution": {
+    "Library": {
+      "packageName": "mck/generic",
+      "dependencies": {},
+      "def": {
+        "modules": {
+          "main": {
+            "Public": {
+              "types": {},
+              "values": {
+                "ready": {
+                  "Public": {
+                    "inputTypes": [],
+                    "outputType": "morphir/SDK:basics#bool",
+                    "body": { "Literal": { "BoolLiteral": true } }
+                  }
+                },
+                "blocked": {
+                  "Public": {
+                    "inputTypes": [],
+                    "outputType": "morphir/SDK:basics#bool",
+                    "body": { "Literal": { "BoolLiteral": false } }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+#!end

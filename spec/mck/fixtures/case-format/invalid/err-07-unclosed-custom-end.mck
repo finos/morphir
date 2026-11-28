@@ -1,0 +1,6 @@
+#!case bad-0007 Unclosed custom end marker
+#!meta
+requires = ["ir.codec.v4.json.single.value"]
+
+#!in literal.txt --end NEVER_CLOSED
+#!in still inside literal block

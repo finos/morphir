@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://morphir.finos.org/schemas/mck/0.1.0-preview.1/claims.schema.json",
+  "title": "MCK vNext capability claim set (0.1.0-preview.1)",
+  "description": "Derived projection of Morphir.Mck.Capabilities.CapabilityClaimSet from spec/mck/contract/.",
+  "type": "object",
+  "required": ["$schema", "include", "exclude"],
+  "properties": {
+    "$schema": {
+      "const": "https://morphir.finos.org/schemas/mck/0.1.0-preview.1/claims.schema.json"
+    },
+    "include": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/capabilityId"
+      }
+    },
+    "exclude": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/capabilityId"
+      }
+    },
+    "critical": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "capabilityId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]*(\\.[a-z0-9][a-z0-9_-]*)+$"
+    }
+  }
+}
