@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://morphir.finos.org/schemas/mck/0.1.0-preview.1/report.schema.json",
+  "title": "MCK vNext verification report (0.1.0-preview.1)",
+  "description": "Derived projection of Morphir.Mck.Report.VerificationReport from spec/mck/contract/.",
+  "type": "object",
+  "required": [
+    "$schema",
+    "contractFamilyVersion",
+    "kitDigest",
+    "target",
+    "claims",
+    "qualified",
+    "summary",
+    "capabilities",
+    "results"
+  ],
+  "properties": {
+    "$schema": {
+      "const": "https://morphir.finos.org/schemas/mck/0.1.0-preview.1/report.schema.json"
+    },
+    "contractFamilyVersion": {
+      "const": "0.1.0-preview.1"
+    },
+    "kitDigest": {
+      "type": "string",
+      "pattern": "^sha256-[0-9a-f]{64}$"
+    },
+    "target": {
+      "$ref": "https://morphir.finos.org/schemas/mck/0.1.0-preview.1/observations.schema.json#/$defs/targetIdentity"
+    },
+    "claims": {
+      "$ref": "https://morphir.finos.org/schemas/mck/0.1.0-preview.1/claims.schema.json"
+    },
+    "qualified": {
+      "type": "boolean"
+    },
+    "summary": {
+      "$ref": "#/$defs/verificationSummary"
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/capabilitySummary"
+      }
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/caseResult"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "verificationSummary": {
+      "type": "object",
+      "required": ["total", "passed", "failed", "notClaimed", "errors", "underClaims"],
+      "properties": {
+        "total": { "type": "integer", "minimum": 0 },
+        "passed": { "type": "integer", "minimum": 0 },
+        "failed": { "type": "integer", "minimum": 0 },
+        "notClaimed": { "type": "integer", "minimum": 0 },
+        "errors": { "type": "integer", "minimum": 0 },
+        "underClaims": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "capabilitySummary": {
+      "type": "object",
+      "required": [
+        "id",
+        "claimed",
+        "requiredCount",
+        "passedCount",
+        "failedCount",
+        "skippedCount",
+        "underClaimCount",
+        "qualified"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "https://morphir.finos.org/schemas/mck/0.1.0-preview.1/claims.schema.json#/$defs/capabilityId"
+        },
+        "claimed": { "type": "boolean" },
+        "requiredCount": { "type": "integer", "minimum": 0 },
+        "passedCount": { "type": "integer", "minimum": 0 },
+        "failedCount": { "type": "integer", "minimum": 0 },
+        "skippedCount": { "type": "integer", "minimum": 0 },
+        "underClaimCount": { "type": "integer", "minimum": 0 },
+        "qualified": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "caseResult": {
+      "type": "object",
+      "required": ["caseId", "requires", "verdict", "diagnostics"],
+      "properties": {
+        "caseId": { "type": "string", "minLength": 1 },
+        "requires": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "https://morphir.finos.org/schemas/mck/0.1.0-preview.1/claims.schema.json#/$defs/capabilityId"
+          }
+        },
+        "verdict": {
+          "type": "string",
+          "enum": ["pass", "fail", "not-claimed", "error", "under-claim"]
+        },
+        "message": { "type": ["string", "null"] },
+        "diff": { "type": ["string", "null"] },
+        "diagnostics": {
+          "type": "array",
+          "items": {
+            "$ref": "https://morphir.finos.org/schemas/mck/0.1.0-preview.1/observations.schema.json#/$defs/observedDiagnostic"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

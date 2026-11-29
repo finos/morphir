@@ -1,0 +1,12 @@
+#!case bad-0005 Stray text after #!end
+#!meta
+requires = ["ir.codec.v4.json.single.value"]
+
+#!in a.json
+{}
+#!end
+
+stray text outside any block
+
+#!expect a.json
+{}

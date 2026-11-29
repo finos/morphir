@@ -1,0 +1,8 @@
+#!case bad-0001 Unknown directive typo
+#!meta
+requires = ["ir.codec.v4.json.single.value"]
+
+#!in value.json
+{}
+#!exepct canonical.json
+{}

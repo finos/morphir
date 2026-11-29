@@ -1,0 +1,226 @@
+{
+  "contractFamilyVersion": "0.1.0-preview.1",
+  "claimMatchingVectors": [
+    {
+      "id": "prefix-covers-descendants",
+      "claims": {
+        "include": ["ir.codec.v4.json"],
+        "exclude": []
+      },
+      "queries": [
+        { "id": "ir.codec.v4.json", "expected": true },
+        { "id": "ir.codec.v4.json.single.value", "expected": true },
+        { "id": "ir.codec.v4.json.tree", "expected": true },
+        { "id": "ir.codec.v4.yaml.single.value", "expected": false }
+      ]
+    },
+    {
+      "id": "exclude-narrows-include-prefix",
+      "claims": {
+        "include": ["ext.frontend.ir.feature.types"],
+        "exclude": ["ext.frontend.ir.feature.types.variables"]
+      },
+      "queries": [
+        { "id": "ext.frontend.ir.feature.types.record", "expected": true },
+        { "id": "ext.frontend.ir.feature.types.variables", "expected": false },
+        { "id": "ext.frontend.ir.feature.values.bool", "expected": false }
+      ]
+    },
+    {
+      "id": "leaf-narrowing-replaces-profile-limits",
+      "claims": {
+        "include": ["ir.codec.v4.json", "ir.codec.v4.ion.single.value"],
+        "exclude": []
+      },
+      "queries": [
+        { "id": "ir.codec.v4.json.single.type", "expected": true },
+        { "id": "ir.codec.v4.ion.single.value", "expected": true },
+        { "id": "ir.codec.v4.ion.single.type", "expected": false },
+        { "id": "ir.codec.v4.ion.tree", "expected": false }
+      ]
+    },
+    {
+      "id": "segment-boundary-safety",
+      "claims": {
+        "include": ["ir.codec.v4.json"],
+        "exclude": []
+      },
+      "queries": [
+        { "id": "ir.codec.v4.jsonld", "expected": false }
+      ]
+    },
+    {
+      "id": "case-requires-all-ids",
+      "claims": {
+        "include": ["ir.codec.v4.json", "ir.codec.v4.ion.single.value"],
+        "exclude": []
+      },
+      "cases": [
+        { "requires": ["ir.codec.v4.json.single.value", "ir.codec.v4.ion.single.value"], "expectedRequired": true },
+        { "requires": ["ir.codec.v4.json.single.value", "ir.codec.v4.yaml.single.value"], "expectedRequired": false }
+      ]
+    }
+  ],
+  "mepDescribeProjectionVectors": [
+    {
+      "id": "mep-02-types-only-frontend",
+      "describe": {
+        "claimsVersion": "0.1.0-draft.2",
+        "protocolVersions": ["0.2.0-draft.1"],
+        "capabilities": {
+          "modelTransport": {
+            "tuples": [
+              {
+                "operation": "morphir.frontend.compileModel",
+                "profile": "morphir-ir",
+                "codec": "morphir-json",
+                "envelopeVersion": "0.1.0-draft.1",
+                "irVersion": "4.0.0"
+              }
+            ],
+            "limits": {
+              "maxEncodedBytes": 8192,
+              "maxDecodedBytes": 4096,
+              "maxDepth": 64,
+              "maxNodes": 256
+            }
+          },
+          "frontend": {
+            "lowers": {
+              "types": { "support": "full" },
+              "values": { "support": "none" }
+            }
+          }
+        }
+      },
+      "expectedClaims": {
+        "include": [
+          "mep.0_2.lifecycle",
+          "mep.0_2.model-transport.json",
+          "ext.frontend.ir.feature.types"
+        ],
+        "exclude": []
+      }
+    },
+    {
+      "id": "mep-02-partial-frontend-with-exclusions-and-ion",
+      "describe": {
+        "claimsVersion": "0.1.0-draft.2",
+        "protocolVersions": ["0.1", "0.2.0-draft.1"],
+        "capabilities": {
+          "modelTransport": {
+            "tuples": [
+              {
+                "operation": "morphir.frontend.compileModel",
+                "profile": "morphir-ir",
+                "codec": "morphir-json",
+                "envelopeVersion": "0.1.0-draft.1",
+                "irVersion": "4.0.0"
+              },
+              {
+                "operation": "morphir.frontend.compileModel",
+                "profile": "morphir-model",
+                "codec": "ion-binary",
+                "envelopeVersion": "0.1.0-draft.1",
+                "irVersion": "4.0.0"
+              }
+            ],
+            "limits": {
+              "maxEncodedBytes": 8192,
+              "maxDecodedBytes": 4096,
+              "maxDepth": 64,
+              "maxNodes": 256
+            },
+            "guarantees": []
+          },
+          "modelAccess": {
+            "tuples": [
+              {
+                "operation": "morphir.model.inspect",
+                "irVersion": "4.0.0"
+              }
+            ]
+          },
+          "frontend": {
+            "lowers": {
+              "types": { "support": "partial", "without": ["variables"] },
+              "values": { "support": "full" }
+            }
+          },
+          "backend": {
+            "accepts": {
+              "values": { "support": "full" }
+            }
+          }
+        }
+      },
+      "expectedClaims": {
+        "include": [
+          "mep.0_1.lifecycle",
+          "mep.0_2.lifecycle",
+          "mep.0_2.model-transport.json",
+          "mep.0_2.model-transport.ion",
+          "mep.0_2.model-access",
+          "ext.frontend.ir.feature.types",
+          "ext.frontend.ir.feature.values",
+          "ext.backend.ir.feature.values"
+        ],
+        "exclude": [
+          "ext.frontend.ir.feature.types.variables"
+        ]
+      }
+    },
+    {
+      "id": "mep-02-real-validator-transcript-describe",
+      "describe": {
+        "claimsVersion": "0.1.0-draft.2",
+        "protocolVersions": ["0.2.0-draft.1"],
+        "extension": {
+          "id": "org.finos.morphir.example",
+          "name": "Morphir example validator",
+          "version": "1.0.0",
+          "types": ["validator"]
+        },
+        "capabilities": {
+          "validator": {
+            "irVersions": ["4.0.0"],
+            "rules": [
+              {
+                "id": "https://example.org/morphir/rules/empty-package",
+                "code": "example.empty-package"
+              }
+            ]
+          },
+          "modelTransport": {
+            "tuples": [
+              {
+                "operation": "morphir.validator.validateModel",
+                "profile": "morphir-ir",
+                "codec": "morphir-json",
+                "envelopeVersion": "0.1.0-draft.1",
+                "irVersion": "4.0.0"
+              }
+            ],
+            "limits": {
+              "maxEncodedBytes": 8192,
+              "maxDecodedBytes": 4096,
+              "maxDepth": 64,
+              "maxNodes": 256
+            }
+          },
+          "streaming": false,
+          "incremental": false,
+          "cancellation": false,
+          "progress": false
+        }
+      },
+      "expectedClaims": {
+        "include": [
+          "mep.0_2.lifecycle",
+          "mep.0_2.model-transport.json"
+        ],
+        "exclude": []
+      }
+    }
+  ]
+}

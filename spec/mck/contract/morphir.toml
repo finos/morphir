@@ -1,0 +1,11 @@
+[project]
+name = "morphir/mck"
+
+[frontend]
+language = "fsharp"
+
+[frontend.fsharp]
+project_file = "Morphir.Mck.Contract.fsproj"
+
+[ir]
+format_version = 4

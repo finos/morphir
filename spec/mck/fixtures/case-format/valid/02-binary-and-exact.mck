@@ -1,0 +1,28 @@
+#!case values-0099 Reject UTF-8 BOM and preserve exact bytes
+
+#!meta
+requires = ["ir.codec.v4.json.single.value"]
+op = "ir.decode"
+
+#!in bom-empty.json --encoding hex
+ef bb bf 7b 7d
+#!end
+
+#!in no-newline.json --no-eof-newline
+{"Variable":"x"}
+#!end
+
+#!in windows.yaml --eol crlf
+Variable: x
+#!end
+
+#!in external.bin --ref assets/sample.bin
+
+#!expect trailing-blank.txt --compare exact
+line-1
+
+#!end
+
+#!expect diagnostic.json --compare diagnostic
+{ "code": "invalid_utf8_bom", "stage": "syntax" }
+#!end

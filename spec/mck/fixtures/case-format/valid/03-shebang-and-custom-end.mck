@@ -1,0 +1,20 @@
+#!case py-0001 Shebang pass-through and custom end marker
+
+#!meta
+requires = ["ext.frontend.ir.feature.values.bool"]
+driver = "drivers/mep-compile.js"
+
+#!in project/main.py
+#!/usr/bin/env python3
+def always() -> bool:
+    return True
+#!end
+
+#!in project/literal-directives.txt --end END_LITERAL
+#!in this is literal payload text
+#!expect also literal text
+END_LITERAL
+
+#!expect ir.json --compare ir-semantic
+{ "formatVersion": 4 }
+#!end

@@ -1,0 +1,41 @@
+#!markdown
+
+# MCK vNext Vertical Slice: IR v4 Values
+
+Minimal Day-1 library-binding slice exercising inverted control (`prepare` →
+native test → `verify`) for canonical JSON/Ion value spelling and raw UTF-8 BOM
+rejection.
+
+#!defaults
+requires = ["ir.codec.v4.json.single.value", "ir.codec.v4.ion.single.value"]
+op = "ir.canonical"
+node = "Value"
+
+#!case values-0002 Variable spelling
+#!markdown
+A bare variable reference `x` in v4 IR canonicalizes to `{ "Variable": "x" }` in JSON.
+
+#!in value.ion
+x
+#!end
+
+#!expect canonical.json --compare json
+{ "Variable": "x" }
+#!end
+
+#!case values-0099 Reject UTF-8 BOM
+#!markdown
+A JSON document beginning with a UTF-8 byte-order mark (`EF BB BF`) MUST be
+rejected during syntax decoding rather than silently accepted.
+
+#!meta
+requires = ["ir.codec.v4.json.single.value"]
+op = "ir.decode"
+
+#!in input.json --encoding hex
+ef bb bf 7b 7d
+#!end
+
+#!expect diagnostic.json --compare diagnostic
+{ "code": "invalid_utf8_bom", "stage": "syntax" }
+#!end

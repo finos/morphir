@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://morphir.finos.org/schemas/mck/0.1.0-preview.1/index.schema.json",
+  "title": "MCK vNext prepared workspace index (0.1.0-preview.1)",
+  "description": "Derived projection of Morphir.Mck.Workspace.PreparedIndex from spec/mck/contract/.",
+  "type": "object",
+  "required": ["$schema", "kitDigest", "claims", "cases"],
+  "properties": {
+    "$schema": {
+      "const": "https://morphir.finos.org/schemas/mck/0.1.0-preview.1/index.schema.json"
+    },
+    "kitDigest": {
+      "type": "string",
+      "pattern": "^sha256-[0-9a-f]{64}$"
+    },
+    "claims": {
+      "$ref": "https://morphir.finos.org/schemas/mck/0.1.0-preview.1/claims.schema.json"
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/preparedCase"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "metaEntry": {
+      "type": "object",
+      "required": ["key", "value"],
+      "properties": {
+        "key": { "type": "string", "minLength": 1 },
+        "value": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "preparedInputFile": {
+      "type": "object",
+      "required": ["logicalPath", "materializedPath", "encoding"],
+      "properties": {
+        "logicalPath": { "type": "string", "minLength": 1 },
+        "materializedPath": { "type": "string", "minLength": 1 },
+        "encoding": { "type": "string", "enum": ["utf-8", "hex"] }
+      },
+      "additionalProperties": false
+    },
+    "preparedCase": {
+      "type": "object",
+      "required": ["caseId", "title", "requires", "parameters", "inputs"],
+      "properties": {
+        "caseId": { "type": "string", "minLength": 1 },
+        "title": { "type": "string" },
+        "requires": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "https://morphir.finos.org/schemas/mck/0.1.0-preview.1/claims.schema.json#/$defs/capabilityId"
+          }
+        },
+        "operation": { "type": ["string", "null"] },
+        "driver": { "type": ["string", "null"] },
+        "node": { "type": ["string", "null"] },
+        "irVersion": { "type": ["string", "null"] },
+        "parameters": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/metaEntry" }
+        },
+        "inputs": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/preparedInputFile" }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

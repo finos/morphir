@@ -1,0 +1,33 @@
+#!markdown
+
+# IR Value Spelling Fixtures
+
+This file exercises grouped cases, `#!defaults`, `#!markdown` prose with blank
+lines and non-executable code fences, and optional `#!end` spacing.
+
+```json
+{ "note": "This code fence inside #!markdown MUST NOT become a case input." }
+```
+
+#!defaults
+requires = ["ir.codec.v4.json.single.value", "ir.codec.v4.ion.single.value"]
+op = "ir.canonical"
+node = "Value"
+
+#!case values-0002 Variable spelling
+
+A bare variable reference in v4 IR.
+
+#!in value.ion
+x
+#!end
+
+#!expect canonical.json --compare exact
+{ "Variable": "x" }
+#!end
+
+#!case values-0011 Boolean literal
+#!in value.ion
+true
+#!expect canonical.json --compare json
+{ "Literal": { "BoolLiteral": true } }

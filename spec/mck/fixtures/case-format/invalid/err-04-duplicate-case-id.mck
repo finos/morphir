@@ -1,0 +1,11 @@
+#!case dup-0001 First case
+#!meta
+requires = ["ir.codec.v4.json.single.value"]
+#!in a.json
+{}
+
+#!case dup-0001 Duplicate case ID
+#!meta
+requires = ["ir.codec.v4.json.single.value"]
+#!in b.json
+{}
