@@ -40,7 +40,7 @@ Tasks in Groups 1–2 live in `finos/morphir` (runner-neutral rules, contracts, 
 ## 7. Day-1 Vertical Slices and End-to-End Verification (`finos/morphir` + `finos/morphir-dotnet`)
 
 - [x] 7.1 Author three initial `.mck` vertical slices and reusable JS drivers in `finos/morphir`: `spec/mck/vnext/ir/values.mck` (canonical spelling + raw UTF-8 BOM rejection), `spec/mck/vnext/mep/frontend-bool.mck` + `spec/mck/drivers/mep-compile.js` (MEP `describe` projection + frontend IR capability check), and `spec/mck/vnext/runtime/cli-compile.mck` + `spec/mck/drivers/cli-compile.js` (CLI runtime observation); verify `morphir mck check` and `morphir mck render` succeed on all three. (Landed in `finos/morphir#1208` and verified with `Morphir.Mck` in `finos/morphir-dotnet#716`.)
-- [ ] 7.2 Execute end-to-end verification across all three pillars—an inverted-control ~25-line test loop on `values.mck`, a live MEP extension run on `frontend-bool.mck`, and a live `.NET` CLI run on `cli-compile.mck`—rendering offline HTML reports for each and confirming all existing delegated Rust `morphir-mck` CI gates remain green and unchanged.
+- [x] 7.2 Execute end-to-end verification across all three pillars—an inverted-control ~25-line test loop on `values.mck`, a live MEP extension run on `frontend-bool.mck`, and a live `.NET` CLI run on `cli-compile.mck`—rendering offline HTML reports for each and confirming all existing delegated Rust `morphir-mck` CI gates remain green and unchanged. (Verified end-to-end with merged `finos/morphir-dotnet#716` `morphir-mck`: all 3 pillars `qualified: true` + offline HTML reports; `CI/Rust conformance` green on `e716947d0`.)
 
 ## Workflow follow-up
 

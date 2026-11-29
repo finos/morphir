@@ -54,8 +54,47 @@ module Flags =
                   "Public": {
                     "ExpressionBody": {
                       "inputTypes": {},
-                      "outputType": "morphir/SDK:basics#bool",
-                      "body": { "Literal": { "BoolLiteral": true } }
+                      "outputType": {
+                        "Reference": {
+                          "attributes": {
+                            "source": {
+                              "startLine": 4,
+                              "startColumn": 9,
+                              "endLine": 4,
+                              "endColumn": 14
+                            }
+                          },
+                          "fqname": "morphir/SDK:basics#bool"
+                        }
+                      },
+                      "body": {
+                        "Literal": {
+                          "attributes": {
+                            "source": {
+                              "startLine": 4,
+                              "startColumn": 24,
+                              "endLine": 4,
+                              "endColumn": 28
+                            },
+                            "inferredType": {
+                              "Reference": {
+                                "attributes": {
+                                  "source": {
+                                    "startLine": 4,
+                                    "startColumn": 24,
+                                    "endLine": 4,
+                                    "endColumn": 28
+                                  }
+                                },
+                                "fqname": "morphir/SDK:basics#bool"
+                              }
+                            }
+                          },
+                          "literal": {
+                            "BoolLiteral": true
+                          }
+                        }
+                      }
                     }
                   }
                 },
@@ -63,8 +102,47 @@ module Flags =
                   "Public": {
                     "ExpressionBody": {
                       "inputTypes": {},
-                      "outputType": "morphir/SDK:basics#bool",
-                      "body": { "Literal": { "BoolLiteral": false } }
+                      "outputType": {
+                        "Reference": {
+                          "attributes": {
+                            "source": {
+                              "startLine": 5,
+                              "startColumn": 9,
+                              "endLine": 5,
+                              "endColumn": 16
+                            }
+                          },
+                          "fqname": "morphir/SDK:basics#bool"
+                        }
+                      },
+                      "body": {
+                        "Literal": {
+                          "attributes": {
+                            "source": {
+                              "startLine": 5,
+                              "startColumn": 26,
+                              "endLine": 5,
+                              "endColumn": 31
+                            },
+                            "inferredType": {
+                              "Reference": {
+                                "attributes": {
+                                  "source": {
+                                    "startLine": 5,
+                                    "startColumn": 26,
+                                    "endLine": 5,
+                                    "endColumn": 31
+                                  }
+                                },
+                                "fqname": "morphir/SDK:basics#bool"
+                              }
+                            }
+                          },
+                          "literal": {
+                            "BoolLiteral": false
+                          }
+                        }
+                      }
                     }
                   }
                 }
