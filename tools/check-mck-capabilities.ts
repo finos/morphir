@@ -102,23 +102,43 @@ interface MepFeatureSupport {
 	readonly without?: readonly string[];
 }
 
+interface MepTransportTuple {
+	readonly operation?: string;
+	readonly profile?: string;
+	readonly codec?: string;
+	readonly envelopeVersion?: string;
+	readonly irVersion?: string;
+}
+
+interface MepModelTransportSupport {
+	readonly tuples?: readonly MepTransportTuple[];
+	readonly limits?: Record<string, unknown>;
+	readonly guarantees?: readonly string[];
+}
+
 export interface MepDescribeInput {
+	readonly claimsVersion?: string;
 	readonly protocolVersions?: readonly string[];
+	readonly extension?: Record<string, unknown>;
 	readonly capabilities?: {
-		readonly modelTransport?: readonly {
-			readonly operation?: string;
-			readonly codec?: string;
-			readonly irVersion?: string;
-		}[];
-		readonly modelAccess?: { readonly supported?: boolean };
+		readonly modelTransport?: MepModelTransportSupport;
+		readonly modelAccess?: {
+			readonly supported?: boolean;
+			readonly tuples?: readonly unknown[];
+		};
 		readonly frontend?: { readonly lowers?: Readonly<Record<string, MepFeatureSupport>> };
 		readonly backend?: { readonly accepts?: Readonly<Record<string, MepFeatureSupport>> };
+		readonly validator?: Record<string, unknown>;
 	};
 }
 
 /**
  * Deterministic projection from a guest's MEP `describe` response into the
  * unified `{ include, exclude }` MCK capability claim set.
+ *
+ * Follows the normative MEP wire shape (`spec/mep/smithy/model/model-transport.smithy`):
+ * `capabilities.modelTransport` is a `ModelTransportSupport` object with `tuples` and `limits`,
+ * and codecs are `"morphir-json"` and `"ion-binary"`.
  */
 export function projectMepDescribeToClaims(describe: MepDescribeInput): CapabilityClaimSet {
 	const include: string[] = [];
@@ -128,23 +148,28 @@ export function projectMepDescribeToClaims(describe: MepDescribeInput): Capabili
 	};
 
 	const versions = describe.protocolVersions ?? [];
-	if (versions.includes("0.1")) {
+	if (versions.some((v) => v === "0.1" || v.startsWith("0.1."))) {
 		addUnique(include, "mep.0_1.lifecycle");
 	}
-	if (versions.some((v) => v.startsWith("0.2."))) {
+	if (versions.some((v) => v === "0.2" || v.startsWith("0.2."))) {
 		addUnique(include, "mep.0_2.lifecycle");
 	}
 
 	const caps = describe.capabilities ?? {};
-	for (const tuple of caps.modelTransport ?? []) {
+	const transport = caps.modelTransport;
+	const tuples = Array.isArray(transport?.tuples) ? transport.tuples : [];
+	for (const tuple of tuples) {
 		if (tuple.codec === "morphir-json") {
 			addUnique(include, "mep.0_2.model-transport.json");
-		} else if (tuple.codec === "morphir-ion") {
+		} else if (tuple.codec === "ion-binary") {
 			addUnique(include, "mep.0_2.model-transport.ion");
 		}
 	}
 
-	if (caps.modelAccess?.supported === true) {
+	if (
+		caps.modelAccess?.supported === true ||
+		(Array.isArray(caps.modelAccess?.tuples) && caps.modelAccess.tuples.length > 0)
+	) {
 		addUnique(include, "mep.0_2.model-access");
 	}
 

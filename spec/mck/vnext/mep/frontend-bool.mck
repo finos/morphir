@@ -7,6 +7,12 @@ Minimal Day-1 extension capability slice exercising real MEP JSON-RPC 2.0 via
 
 #!defaults
 driver = "../../drivers/mep-compile.js"
+languageId = "python"
+packageName = "mck/generic"
+sourceDocuments = ["main.py"]
+profile = "morphir-ir"
+codec = "morphir-json"
+envelopeVersion = "0.1.0-draft.1"
 irVersion = "4.0.0"
 
 #!case ext-values-0001 Lower boolean constants

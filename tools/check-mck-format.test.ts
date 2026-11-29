@@ -96,4 +96,102 @@ describe(".mck format fixtures", () => {
 			}
 		}
 	});
+
+	test("mep-compile.js sends protocol-conforming MEP 0.2.0-draft.1 handshake and extracts decoded IR payload bytes", async () => {
+		const { run } = await import(resolve(ROOT, "spec/mck/drivers/mep-compile.js"));
+		const expectedIr = JSON.stringify({ formatVersion: 4, distribution: { Library: { packageName: "mck/generic" } } });
+		const irBytes = new TextEncoder().encode(expectedIr);
+		const irBase64 = Buffer.from(irBytes).toString("base64");
+
+		const calls: { kind: string; method: string; params: unknown }[] = [];
+		const writtenActual = new Map<string, Uint8Array>();
+
+		const ctx = {
+			meta: {
+				languageId: "python",
+				packageName: "mck/generic",
+				sourceDocuments: ["main.py"],
+				profile: "morphir-ir",
+				codec: "morphir-json",
+				envelopeVersion: "0.1.0-draft.1",
+				irVersion: "4.0.0",
+			},
+			target: { kind: "executable", path: "/mock/ext", args: [] },
+			kit: { materializeInputs: () => {} },
+			sandbox: {
+				create: () => ({
+					path: (rel: string) => `/sandbox/${rel}`,
+					readText: (rel: string) => {
+						expect(rel).toBe("project/main.py");
+						return "def ready() -> bool:\n    return True\n";
+					},
+					treeDigest: () => `sha256-${"a".repeat(64)}`,
+				}),
+			},
+			mep: {
+				connect: () => ({
+					request: (method: string, params: unknown) => {
+						calls.push({ kind: "request", method, params });
+						if (method === "morphir.frontend.compileModel") {
+							return {
+								result: {
+									success: true,
+									model: {
+										envelopeVersion: "0.1.0-draft.1",
+										modelId: "urn:morphir:mep:test",
+										revision: "rev-1",
+										irVersion: "4.0.0",
+										profile: "morphir-ir",
+										payload: {
+											codec: "morphir-json",
+											layout: "single-document",
+											decodedByteLength: irBytes.length,
+											sha256: "b".repeat(64),
+											content: irBase64,
+										},
+									},
+									diagnostics: [],
+								},
+							};
+						}
+						return { result: {} };
+					},
+					notify: (method: string, params: unknown) => {
+						calls.push({ kind: "notify", method, params });
+					},
+					close: () => ({ exitCode: 0 }),
+				}),
+			},
+			observe: () => {},
+			actual: {
+				writeBytes: (relPath: string, bytes: Uint8Array) => {
+					writtenActual.set(relPath, bytes);
+				},
+			},
+		};
+
+		run(ctx);
+
+		expect(calls.map((c) => `${c.kind}:${c.method}`)).toEqual([
+			"request:morphir.extension.describe",
+			"request:morphir.initialize",
+			"notify:morphir.initialized",
+			"request:morphir.frontend.compileModel",
+			"request:morphir.shutdown",
+			"notify:morphir.exit",
+		]);
+
+		const initParams = calls[1]!.params as Record<string, unknown>;
+		expect(initParams.protocolVersions).toEqual(["0.2.0-draft.1"]);
+		expect((initParams.host as Record<string, unknown>).kind).toBe("cli");
+		expect(Array.isArray((initParams.modelTransport as Record<string, unknown>).tuples)).toBe(true);
+
+		const compileParams = calls[3]!.params as Record<string, unknown>;
+		expect(compileParams.languageId).toBe("python");
+		expect((compileParams.package as Record<string, unknown>).name).toBe("mck/generic");
+		expect(compileParams.contextDigest).toBe("a".repeat(64));
+		expect(((compileParams.sources as { documents: { uri: string }[] }).documents)[0]!.uri).toBe("main.py");
+
+		expect(decodeText(writtenActual.get("ir.json")!)).toBe(expectedIr);
+	});
 });

@@ -65,11 +65,26 @@
     {
       "id": "mep-02-types-only-frontend",
       "describe": {
+        "claimsVersion": "0.1.0-draft.2",
         "protocolVersions": ["0.2.0-draft.1"],
         "capabilities": {
-          "modelTransport": [
-            { "operation": "compileModel", "codec": "morphir-json", "irVersion": "4.0.0" }
-          ],
+          "modelTransport": {
+            "tuples": [
+              {
+                "operation": "morphir.frontend.compileModel",
+                "profile": "morphir-ir",
+                "codec": "morphir-json",
+                "envelopeVersion": "0.1.0-draft.1",
+                "irVersion": "4.0.0"
+              }
+            ],
+            "limits": {
+              "maxEncodedBytes": 8192,
+              "maxDecodedBytes": 4096,
+              "maxDepth": 64,
+              "maxNodes": 256
+            }
+          },
           "frontend": {
             "lowers": {
               "types": { "support": "full" },
@@ -90,13 +105,42 @@
     {
       "id": "mep-02-partial-frontend-with-exclusions-and-ion",
       "describe": {
+        "claimsVersion": "0.1.0-draft.2",
         "protocolVersions": ["0.1", "0.2.0-draft.1"],
         "capabilities": {
-          "modelTransport": [
-            { "operation": "compileModel", "codec": "morphir-json", "irVersion": "4.0.0" },
-            { "operation": "compileModel", "codec": "morphir-ion", "irVersion": "4.0.0" }
-          ],
-          "modelAccess": { "supported": true },
+          "modelTransport": {
+            "tuples": [
+              {
+                "operation": "morphir.frontend.compileModel",
+                "profile": "morphir-ir",
+                "codec": "morphir-json",
+                "envelopeVersion": "0.1.0-draft.1",
+                "irVersion": "4.0.0"
+              },
+              {
+                "operation": "morphir.frontend.compileModel",
+                "profile": "morphir-model",
+                "codec": "ion-binary",
+                "envelopeVersion": "0.1.0-draft.1",
+                "irVersion": "4.0.0"
+              }
+            ],
+            "limits": {
+              "maxEncodedBytes": 8192,
+              "maxDecodedBytes": 4096,
+              "maxDepth": 64,
+              "maxNodes": 256
+            },
+            "guarantees": []
+          },
+          "modelAccess": {
+            "tuples": [
+              {
+                "operation": "morphir.model.inspect",
+                "irVersion": "4.0.0"
+              }
+            ]
+          },
           "frontend": {
             "lowers": {
               "types": { "support": "partial", "without": ["variables"] },
@@ -124,6 +168,58 @@
         "exclude": [
           "ext.frontend.ir.feature.types.variables"
         ]
+      }
+    },
+    {
+      "id": "mep-02-real-validator-transcript-describe",
+      "describe": {
+        "claimsVersion": "0.1.0-draft.2",
+        "protocolVersions": ["0.2.0-draft.1"],
+        "extension": {
+          "id": "org.finos.morphir.example",
+          "name": "Morphir example validator",
+          "version": "1.0.0",
+          "types": ["validator"]
+        },
+        "capabilities": {
+          "validator": {
+            "irVersions": ["4.0.0"],
+            "rules": [
+              {
+                "id": "https://example.org/morphir/rules/empty-package",
+                "code": "example.empty-package"
+              }
+            ]
+          },
+          "modelTransport": {
+            "tuples": [
+              {
+                "operation": "morphir.validator.validateModel",
+                "profile": "morphir-ir",
+                "codec": "morphir-json",
+                "envelopeVersion": "0.1.0-draft.1",
+                "irVersion": "4.0.0"
+              }
+            ],
+            "limits": {
+              "maxEncodedBytes": 8192,
+              "maxDecodedBytes": 4096,
+              "maxDepth": 64,
+              "maxNodes": 256
+            }
+          },
+          "streaming": false,
+          "incremental": false,
+          "cancellation": false,
+          "progress": false
+        }
+      },
+      "expectedClaims": {
+        "include": [
+          "mep.0_2.lifecycle",
+          "mep.0_2.model-transport.json"
+        ],
+        "exclude": []
       }
     }
   ]
