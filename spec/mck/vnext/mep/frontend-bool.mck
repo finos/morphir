@@ -55,16 +55,20 @@ def blocked() -> bool:
               "values": {
                 "ready": {
                   "Public": {
-                    "inputTypes": [],
-                    "outputType": "morphir/SDK:basics#bool",
-                    "body": { "Literal": { "BoolLiteral": true } }
+                    "ExpressionBody": {
+                      "inputTypes": {},
+                      "outputType": "morphir/SDK:basics#bool",
+                      "body": { "Literal": { "BoolLiteral": true } }
+                    }
                   }
                 },
                 "blocked": {
                   "Public": {
-                    "inputTypes": [],
-                    "outputType": "morphir/SDK:basics#bool",
-                    "body": { "Literal": { "BoolLiteral": false } }
+                    "ExpressionBody": {
+                      "inputTypes": {},
+                      "outputType": "morphir/SDK:basics#bool",
+                      "body": { "Literal": { "BoolLiteral": false } }
+                    }
                   }
                 }
               }

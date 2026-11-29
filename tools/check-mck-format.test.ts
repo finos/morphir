@@ -93,6 +93,35 @@ describe(".mck format fixtures", () => {
 					const driverPath = resolve(absPath, "..", c.meta.driver);
 					expect(readFileSync(driverPath, "utf8")).toContain("export function run(ctx)");
 				}
+				for (const exp of c.expectations) {
+					if (exp.path === "ir.json") {
+						const parsedIr = JSON.parse(decodeText(exp.bytes)) as {
+							formatVersion: number;
+							distribution: {
+								Library: {
+									def: {
+										modules: Record<
+											string,
+											{
+												Public: {
+													values: Record<string, { Public: { ExpressionBody: { inputTypes: Record<string, unknown> } } }>;
+												};
+											}
+										>;
+									};
+								};
+							};
+						};
+						expect(parsedIr.formatVersion).toBe(4);
+						for (const mod of Object.values(parsedIr.distribution.Library.def.modules)) {
+							for (const valDef of Object.values(mod.Public.values)) {
+								expect(valDef.Public.ExpressionBody).toBeDefined();
+								expect(Array.isArray(valDef.Public.ExpressionBody.inputTypes)).toBe(false);
+								expect(typeof valDef.Public.ExpressionBody.inputTypes).toBe("object");
+							}
+						}
+					}
+				}
 			}
 		}
 	});
