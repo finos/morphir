@@ -3,7 +3,7 @@
 	"source": {
 		"repository": "https://github.com/finos/morphir-dotnet",
 		"submodule": "ecosystem/morphir-dotnet",
-		"commit": "ce79a11aa770e5e9b4b00eaa001455bb85a3471e"
+		"commit": "b7b8755a8b94cb8dfb327d16a1e1d22ef9792673"
 	},
 	"tagPrefix": "v",
 	"kit": "spec/ir/mck",

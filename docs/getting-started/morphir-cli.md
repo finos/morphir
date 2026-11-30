@@ -14,9 +14,9 @@ self-contained and framework-dependent `morphir`, and the `Morphir.Tool` package
 
 :::warning The Rust CLI was deleted
 Until 10 November 2026 this page described a Rust `morphir` built from `crates/morphir` in finos/morphir. That
-CLI was deleted. Its releases up to `v0.4.0-beta.12` stay downloadable but are not updated. Everything below the
-command table describes the Rust CLI and is kept for readers of those releases. It is not the behavior of the
-current Morphir CLI.
+CLI was deleted. Its releases up to `v0.4.0-beta.12` stay downloadable but are not updated. Everything below
+[Using the Morphir CLI (.NET)](#using-the-morphir-cli-net) describes the Rust CLI and is kept for readers of those
+releases. It is not the behavior of the current Morphir CLI.
 
 For the Go-based Morphir CLI (including WIT pipeline commands), see **[Morphir Go](morphir-go-preview.md)** in [finos/morphir-go](https://github.com/finos/morphir-go).
 :::
@@ -45,12 +45,122 @@ command does not exist there yet; nothing here implements it.
 | `compile`, `generate`, `config`, `validate`, `tool`, `dist`, `extension` | Present. Options and behavior differ; see `morphir <command> --help`. |
 | `migrate` (IR v3 to v4) | Not in the .NET CLI. `morphir project migrate` and `morphir workspace migrate` there convert project configuration (`morphir.json` to TOML), not IR. |
 | `ir` | Replaced by `morphir model` from 0.5.0-alpha.5: `morphir model verify` checks a model, and `morphir model convert` converts between a single file and a document tree, and writes compacted files. `morphir ir` is no longer a command. The Rust `ir migrate` (IR v3 to v4) and its storage options are not there. |
-| `mck` | Delegated: `morphir mck ARGS` runs `morphir-mck ARGS` (found through `MORPHIR_MCK` or `PATH`). `morphir-mck` is a development tool of finos/morphir and is not released. |
+| `mck` | Delegated: `morphir mck ARGS` runs `morphir-mck ARGS` (found through `MORPHIR_MCK` or `PATH`). From `0.5.0-alpha.6`, the .NET MCK vNext runner is published on NuGet as `Morphir.Mck` (`dotnet tool install --global Morphir.Mck --prerelease`); legacy Rust IR/Workbench kits remain on the development Rust `morphir-mck` in finos/morphir. |
 | `version` | Use `morphir --version` or `morphir info`. |
 | `kb` | Not in the .NET CLI. Repository contributors use `morphir-dev kb` in finos/morphir. |
 | `package`, `metadata`, `decoration`, `eval`, `itest`, `ui`, `desktop`, `playground`, `diagnostics`, `cache`, `schema`, `transform` | Not in the .NET CLI. |
 
 Workflows on this site that use a command from the last row need the Rust CLI release they were written for.
+
+## Using the Morphir CLI (.NET)
+
+The sections below cover the current .NET Morphir CLI workflows (through `v0.5.0-alpha.6`). Full command references live on the
+[morphir-dotnet documentation site](https://finos.github.io/morphir-dotnet/docs/cli/).
+
+### Compiling with IR layouts and formats (`morphir compile`)
+
+From `v0.5.0-alpha.6`, `morphir compile` composes **IR layout** (`single-file` or `document-tree`) with **IR format** (`json`, `yaml`, or `ion`):
+
+```shell
+# Single-file IR (default: JSON, formatVersion 4)
+morphir compile --ir-layout single-file --ir-format json
+
+# Document tree in canonical YAML (writes compile.dest/morphir-ir/manifest.yaml, module.yaml, *.type.yaml, *.value.yaml)
+morphir compile --ir-layout document-tree --ir-format yaml
+
+# Single-file or document tree in canonical Ion 1.0 text (supports IR 3, 3.0.0, 3.1.0, 4, and 4.0.0)
+morphir compile --ir-layout document-tree --ir-format ion --ir-version 4
+
+# Compile and generate in one step (built-in fsharp and csharp targets)
+morphir compile --ir-layout document-tree --ir-format yaml --target csharp --generate-output generated
+```
+
+You can persist these defaults in `morphir.toml` under `[ir]`:
+
+```toml
+[ir]
+format_version = 4
+layout = "document-tree"   # "single-file" (default) or "document-tree"
+format = "json"            # "json" (default), "yaml", or "ion"
+```
+
+Key rules:
+
+- `document-tree` requires IR 3 or IR 4 (`1` and `2` are refused with `compile.unsupported_setting`).
+- `ir.mode` (`classic` / `vfs`) is deprecated in favor of `ir.layout` (`single-file` / `document-tree`) and emits `compile.deprecated_setting`.
+- With `json` or `yaml`, request an IR 3 document tree with `--ir-version 3` (the written tree files declare `"3.1.0"`). With `ion`, both `--ir-version 3` (writes `3.0.0`) and `--ir-version 3.1.0` (writes `3.1.0`) are accepted.
+- Use `-o <directory>` to install the compiled file or tree directory outside `.morphir/out`.
+
+See the [compile command reference](https://finos.github.io/morphir-dotnet/docs/cli/compile/).
+
+### Generating code from JSON, YAML, or Ion (`morphir generate`)
+
+`morphir generate` reads single files and document trees (plain or name-compacted) in JSON, YAML, or Ion:
+
+```shell
+# Read the latest compile output recorded in compile.json (JSON, YAML, or Ion; single-file or document-tree)
+morphir generate --target csharp --output generated
+
+# Generate from an explicit YAML single file or document tree
+morphir generate --input morphir-ir.yaml --input-format yaml --target fsharp --output generated
+morphir generate --input .morphir/out/compile.dest/morphir-ir --target csharp --output generated --option profile=functional
+```
+
+- `--input-format` accepts `auto` (default), `json`, `yaml`, or `ion`.
+- Built-in targets `fsharp` and `csharp` produce identical output regardless of whether the input model was serialized as JSON, YAML, or Ion or stored as a single file or document tree.
+- External MEP draft.2 backend extensions also consume JSON and YAML document trees through bounded multi-document sessions.
+
+See the [generate command reference](https://finos.github.io/morphir-dotnet/docs/cli/generate/).
+
+### Verifying and converting models (`morphir model`)
+
+From `v0.5.0-alpha.5`, the `morphir model` command group replaces `morphir ir`:
+
+```shell
+# Validate a single IR JSON file or document tree against official IR schemas and readers
+morphir model verify path/to/morphir-ir.json
+morphir model verify path/to/morphir-ir-tree
+
+# Convert between single-file and document-tree layouts (plain or name-compacted)
+morphir model convert --input morphir-ir.json --output tree --layout=document-tree
+morphir model convert --input tree --output copy.json --layout=single-file
+morphir model convert --input morphir-ir.json --output compact-tree --layout=document-tree --compact
+```
+
+Diagnostic paths in `morphir model verify` follow RFC 9535 JSONPath syntax (e.g. `$["tx-id"]` for keys outside ASCII identifier shorthand). See [model verify](https://finos.github.io/morphir-dotnet/docs/cli/model-verify/) and [model convert](https://finos.github.io/morphir-dotnet/docs/cli/model-convert/).
+
+### Running compatibility suites (`morphir mck` / `morphir-mck`)
+
+From `v0.5.0-alpha.6`, install the .NET MCK vNext runner from NuGet as a global or local .NET tool:
+
+```shell
+dotnet tool install --global Morphir.Mck --prerelease
+```
+
+Once `morphir-mck` is on `PATH` (or configured via `MORPHIR_MCK`), invoke it directly or through `morphir mck`:
+
+```shell
+# Validate a .mck suite against the unified capability vocabulary
+morphir mck check spec/mck/vnext --vocab spec/mck/capabilities.toml --json
+
+# Render a self-contained HTML living specification from .mck files
+morphir mck render spec/mck/vnext --output spec.html
+
+# Inverted-control IR suite: prepare work items, run your language harness, verify observations
+morphir mck prepare --kit spec/mck/vnext/ir/values.mck --claims claims.json --out work/
+morphir mck verify --kit spec/mck/vnext/ir/values.mck --work work/ --report report.json
+
+# Active execution for MEP extensions or Morphir runtimes via embedded drivers
+morphir mck run --kit spec/mck/vnext/runtime/cli-compile.mck --target morphir --report report.json
+
+# Overlay a compliance report onto the living specification HTML
+morphir mck render spec/mck/vnext/runtime/cli-compile.mck --report report.json --output report.html
+```
+
+See the [morphir-mck reference](https://finos.github.io/morphir-dotnet/docs/cli/morphir-mck/) and [mck delegation reference](https://finos.github.io/morphir-dotnet/docs/cli/mck/).
+
+---
+
 ### Suppress the banner (Rust CLI)
 
 Help, `--version`, and running `morphir` without a command show a banner by

@@ -70,6 +70,28 @@ The morphir-dotnet documentation covers the
 .NET SDK 11.0.100 or later) and its
 [diagnostics](https://finos.github.io/morphir-dotnet/docs/backends/csharp/diagnostics/).
 
+### IR layouts and formats
+
+From `v0.5.0-alpha.6`, `morphir compile` composes `--ir-layout` (`single-file`, `document-tree`) with `--ir-format`
+(`json`, `yaml`, `ion`), and `morphir generate` reads JSON, YAML and Ion single files and document trees (plain or
+name-compacted). See [Using the Morphir CLI (.NET)](morphir-cli.md#using-the-morphir-cli-net) for examples, or the
+morphir-dotnet [compile](https://finos.github.io/morphir-dotnet/docs/cli/compile/) and
+[generate](https://finos.github.io/morphir-dotnet/docs/cli/generate/) references.
+
+### Compatibility runner (`Morphir.Mck`) and .NET packages
+
+From `v0.5.0-alpha.6`, the .NET Morphir Compatibility Kit (MCK vNext) runner is published as a .NET tool on NuGet:
+
+```shell
+dotnet tool install --global Morphir.Mck --prerelease
+morphir-mck --help
+```
+
+Once installed on `PATH`, `morphir mck <args>` delegates to `morphir-mck`. Library packages from
+[finos/morphir-dotnet](https://github.com/finos/morphir-dotnet) — including `Morphir.Core`, `Morphir.Models`,
+`Morphir.Ion`, `Morphir.Lang.CSharp`, `Morphir.Diagrams`, `Morphir.Diagrams.Canvas` and `Morphir.Diagrams.Slides` —
+are published on NuGet under the same version (`dotnet add package <PackageId> --prerelease`).
+
 ### Extensions
 
 The CLI installs extensions, such as a frontend for another language, from a GitHub release or from a NuGet feed

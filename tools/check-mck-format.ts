@@ -332,7 +332,8 @@ export function parseMckContent(
 			case "markdown": {
 				const prose = block.lines.join("\n");
 				if (activeCase) {
-					activeCase = { ...activeCase, description: appendProse(activeCase.description, prose) };
+					const currentCase: ParsedCase = activeCase;
+					activeCase = { ...currentCase, description: appendProse(currentCase.description, prose) };
 					cases[cases.length - 1] = activeCase;
 				} else {
 					fileDescription = appendProse(fileDescription, prose);
@@ -370,8 +371,9 @@ export function parseMckContent(
 					break;
 				}
 				try {
+					const currentCase: ParsedCase = activeCase;
 					const parsed = Bun.TOML.parse(block.lines.join("\n").trim()) as Record<string, unknown>;
-					activeCase = { ...activeCase, meta: { ...activeCase.meta, ...parsed } };
+					activeCase = { ...currentCase, meta: { ...currentCase.meta, ...parsed } };
 					cases[cases.length - 1] = activeCase;
 				} catch (err) {
 					errors.push({ line: block.line, code: "invalid_toml", message: String(err) });
@@ -401,7 +403,8 @@ export function parseMckContent(
 					errors.push({ line: block.line, code: "script_outside_case", message: "#!script must appear inside a #!case" });
 					break;
 				}
-				activeCase = { ...activeCase, script: block.lines.join("\n").trim() };
+				const currentCase: ParsedCase = activeCase;
+				activeCase = { ...currentCase, script: block.lines.join("\n").trim() };
 				cases[cases.length - 1] = activeCase;
 				break;
 			}

@@ -23,7 +23,7 @@ To set up a project's whole toolchain (the CLI and its F# frontend and backend) 
 
 Platforms: Windows x64 and ARM64, macOS x64 and ARM64, and Linux (glibc) x64 and ARM64. Before a release is
 published, each offering is started on each platform the way you start it, with `--version`, `--help` and
-`morphir ir verify` on a packaged example. The release manifest records the result for every offering and platform.
+`morphir model verify` on a packaged example. The release manifest records the result for every offering and platform.
 
 ### Operating system prerequisites
 
@@ -90,6 +90,27 @@ dotnet morphir --version
 Leave out `--prerelease` to get the latest stable release once there is one. To install the package from a release
 instead of a feed, download `Morphir.Tool.<version>.nupkg` into a folder and add
 `--add-source <folder> --version <version>`.
+
+### Install the compatibility runner (`Morphir.Mck`)
+
+From `v0.5.0-alpha.6`, the .NET Morphir Compatibility Kit (MCK vNext) runner is also published as a .NET tool on
+NuGet (`morphir-mck`):
+
+```shell
+dotnet tool install --global Morphir.Mck --prerelease
+morphir-mck --help
+morphir mck --help
+```
+
+Once `morphir-mck` is on `PATH` (or pointed to by `MORPHIR_MCK`), `morphir mck <args>` forwards directly to it.
+
+### Install .NET library packages
+
+[finos/morphir-dotnet](https://github.com/finos/morphir-dotnet) publishes the Morphir .NET library packages on NuGet
+under each release version, including `Morphir.Core`, `Morphir.Models`, `Morphir.Ion`, `Morphir.Lang.CSharp`,
+`Morphir.Tooling`, `Morphir.Diagrams`, `Morphir.Diagrams.Canvas` (draw.io, Excalidraw and Obsidian Excalidraw export),
+and `Morphir.Diagrams.Slides` (PowerPoint, OpenDocument, Google Slides and reveal.js export). Add them with
+`dotnet add package <PackageId> --prerelease`.
 
 ## Set up a project with morphirup (experimental)
 
