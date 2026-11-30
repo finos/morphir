@@ -10,10 +10,11 @@ sidebar_position: 6
 :::warning Rust CLI releases only
 This page describes the MCK inside the deleted Rust CLI, which was published up to
 [`v0.4.0-beta.12`](https://github.com/finos/morphir/releases/tag/v0.4.0-beta.12). Those archives stay downloadable
-and still work as a pinned backend as described here, but they receive no updates. The shared runner is now the
-development tool `morphir-mck` in finos/morphir, which is not released as a prebuilt download; the Morphir CLI
-(finos/morphir-dotnet) delegates `morphir mck` to it. A released, prebuilt runner after `v0.4.0-beta.12` does not
-exist yet.
+and still work as a pinned backend for legacy IR and Workbench kits as described here, but they receive no updates.
+From `v0.5.0-alpha.6`, the .NET MCK vNext runner is published on NuGet as the `Morphir.Mck` .NET tool
+(`dotnet tool install --global Morphir.Mck --prerelease`, command `morphir-mck`), which `morphir mck` delegates to;
+see [Morphir CLI](morphir-cli.md#running-compatibility-suites-morphir-mck--morphir-mck). Legacy Rust IR and
+Workbench kits continue to use the standalone Rust development tool `morphir-mck` in finos/morphir or `v0.4.0-beta.12`.
 :::
 
 Use the `finos/morphir` CLI as a pinned MCK backend for another CLI or binding.

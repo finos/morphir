@@ -1990,26 +1990,26 @@ runtime and Avro backend proposal](https://morphir.finos.org/docs/design/proposa
 
 Installation and first steps with Morphir
 
+- [Morphir Web UI](https://morphir.finos.org/docs/getting-started/Morphir%20Web%20UI): This document details the purpose of the various functions of the Morphir UI, and how to use them and navigate between them.
+- [Getting Started with Morphir](https://morphir.finos.org/docs/getting-started/): Welcome! This section will help you get started with Morphir quickly.
 - [Editor Setup](https://morphir.finos.org/docs/getting-started/editor-setup): Morphir is designed to allow users to write business logic in multiple ways. That currently includes the following:
 - [The Elm tooling: morphir-elm](https://morphir.finos.org/docs/getting-started/installation-and-usage): The Elm tooling of Morphir, morphir-elm, is distributed through npm. For the Morphir CLI itself, see Installation. The current version of morphir-elm is:
 - [Installation](https://morphir.finos.org/docs/getting-started/installation): Morphir has two sets of command-line tools:
 - [Introduction to Morphir](https://morphir.finos.org/docs/getting-started/intro): Data and rules reign supreme. The rest is implementation detail.
 - [Use signed local Libraries](https://morphir.finos.org/docs/getting-started/local-libraries): The morphir package commands used here exist only in the deleted Rust CLI (releases up to v0.4.0-beta.12). The Morphir CLI from finos/morphir-dotnet does not have them yet; see command availability.
-- [Morphir Web UI](https://morphir.finos.org/docs/getting-started/Morphir%20Web%20UI): This document details the purpose of the various functions of the Morphir UI, and how to use them and navigate between them.
 - [Morphir CLI](https://morphir.finos.org/docs/getting-started/morphir-cli): The Morphir CLI is the .NET morphir from finos/morphir-dotnet. finos/morphir builds, qualifies and releases it from a pinned commit of that source; see Installing Morphir for the four offerings...
 - [Morphir Go](https://morphir.finos.org/docs/getting-started/morphir-go-preview): Morphir Go is a Go implementation of Morphir tooling. It provides a CLI and libraries for working with Morphir IR, including WebAssembly Interface Types (WIT) support and Go code generation.
-- [Prebuilt MCK backend](https://morphir.finos.org/docs/getting-started/prebuilt-mck): This page describes the MCK inside the deleted Rust CLI, which was published up to v0.4.0-beta.12. Those archives stay downloadable and still work as a pinned backend as described here, but they...
-- [Getting Started with Morphir](https://morphir.finos.org/docs/getting-started/): Welcome! This section will help you get started with Morphir quickly.
+- [Prebuilt MCK backend](https://morphir.finos.org/docs/getting-started/prebuilt-mck): This page describes the MCK inside the deleted Rust CLI, which was published up to v0.4.0-beta.12. Those archives stay downloadable and still work as a pinned backend for legacy IR and Workbench kits...
 - [Morphir Quick Start](https://morphir.finos.org/docs/getting-started/morphir-quick-start): The first step to using Morphir is installing. For this example we'll use the Elm front end for our modeling and generator into the JSON representation of the Morphir IR.
 
 ### Core Concepts
 
 Fundamental concepts and theory behind Morphir
 
+- [Core Concepts](https://morphir.finos.org/docs/concepts/): This section explains the fundamental concepts behind Morphir and how it works.
 - [Introducing Morphir](https://morphir.finos.org/docs/concepts/introduction-to-morphir): Morphir is a library of tools that works to capture business logic as data.
 - [The Morphir IR](https://morphir.finos.org/docs/concepts/morphir-ir): The Morphir.IR module defines a type-safe API to work with Morphir's intermediate representation. The module structure follows the structure of the IR.
 - [The Morphir SDK](https://morphir.finos.org/docs/concepts/morphir-sdk): The goal of the Morphir.SDK module is to provide you the basic building blocks to build your domain model and business logic.
-- [Core Concepts](https://morphir.finos.org/docs/concepts/): This section explains the fundamental concepts behind Morphir and how it works.
 - [I Have an Application](https://morphir.finos.org/docs/concepts/what-is-it-about): As you're reading this, what do you consider to be the most important information in my description? Is it the Kafka stream processing? The standard microservices architecture? Or the fact that we're...
 - [Why Functional Programming?](https://morphir.finos.org/docs/concepts/functional-programming): The core of Morphir is the idea your business concepts (data and logic) are valuable assets that deserve to be stored independently.
 
@@ -2017,6 +2017,7 @@ Fundamental concepts and theory behind Morphir
 
 Practical guides for using Morphir
 
+- [User Guides](https://morphir.finos.org/docs/user-guides/): Learn how to use Morphir to model business logic and build applications.
 - [Morphir Command Line Tools](https://morphir.finos.org/docs/user-guides/cli-tools/command-line-tools): The canonical Morphir CLI is the .NET morphir from finos/morphir-dotnet, built and released from the finos/morphir repository.
 - [IR Migration Guide](https://morphir.finos.org/docs/user-guides/cli-tools/ir-migrate): morphir migrate converts concrete Morphir IR version 3 and version 4 between native JSON, YAML and Ion storage, as single files or as v3 and v4 document trees.
 - [Morphir-elm Commands Processing](https://morphir.finos.org/docs/user-guides/cli-tools/morphir-commands-processing): The purpose of the document is to explain what happens when morphir-elm commands are run. This documents also describes each morphir-elm command, options and output/result of the command.
@@ -2038,7 +2039,6 @@ Practical guides for using Morphir
 - [Publish Libraries to a local registry](https://morphir.finos.org/docs/user-guides/packaging/publishing-locally): The morphir package commands used here exist only in the deleted Rust CLI (releases up to v0.4.0-beta.12). The Morphir CLI from finos/morphir-dotnet does not have them yet; see command availability.
 - [Trust explained simply](https://morphir.finos.org/docs/user-guides/packaging/trust-explained): You choose the sources you trust. Morphir checks that a Library agrees with that choice before restoring it. Here are the moving parts, without the cryptography lesson.
 - [Why package trust matters](https://morphir.finos.org/docs/user-guides/packaging/why-package-trust): Sharing a model also means relying on someone else's work. If loan-rules uses an eligibility Library to help make a lending decision, it matters which eligibility rules arrive in your project.
-- [User Guides](https://morphir.finos.org/docs/user-guides/): Learn how to use Morphir to model business logic and build applications.
 
 ### Generation Guides
 
@@ -2067,6 +2067,30 @@ Technical specifications including IR format and schemas
 - [Extension packages](https://morphir.finos.org/docs/spec/extensions/packages): Defines how a Morphir extension can be a package: a tree of files with one entry point, delivered as one archive. It covers:
 - [Extension publication audit](https://morphir.finos.org/docs/spec/extensions/publication-audit): The approved publication rule selects PKGVER-A, so packages join the first extension state family schemas at 0.1.0-preview.1.
 - [Specifications](https://morphir.finos.org/docs/spec/): Formal specifications for Morphir configuration, IR, and tool distribution
+- [Bounded generation from document trees](https://morphir.finos.org/docs/spec/ir/bounded-generation): Follow the orders fixture through configured build outputs, a snapshot lease, paged reads, and staged generation.
+- [Morphir file context examples (0.1.0-draft.1)](https://morphir.finos.org/docs/spec/ir/context/examples/): These files are fixed examples of the name context that a Morphir file can carry: a single-file model or one manifest, module, type or value file of a document tree, wrapped in an envelope with...
+- [Writer policy `morphir.compact/0.1.0-draft.1`](https://morphir.finos.org/docs/spec/ir/context/policy/morphir.compact-0.1.0-draft.1/): This policy fixes, byte for byte, what a writer produces when it compacts the names of one Morphir file into the envelope of ir-context/0.1.0-draft.1 (see ../../examples/README.md).
+- [Alias allocation order](https://morphir.finos.org/docs/spec/ir/context/policy/morphir.compact-0.1.0-draft.1/cases/alias-allocation-order/): A v4 type file whose record alternates F and G over six fields. The input lists the fields as rebate, base, bonus, extra, fee, gain, so F comes first in the input; first use is measured in the...
+- [Exact numbers](https://morphir.finos.org/docs/spec/ir/context/policy/morphir.compact-0.1.0-draft.1/cases/exact-numbers/): A v4 tree value file limits with three inputs of type F (base, bonus, rebate). Its output type is the tuple (int, float, float, document) and its body is a tuple of four literals: the IntegerLiteral...
+- [A literal that looks like an alias](https://morphir.finos.org/docs/spec/ir/context/policy/morphir.compact-0.1.0-draft.1/cases/look-alike-literal/): A v4 value file with three inputs of type F whose body is the string literal {"$name":"a"}. In the plain document the literal is the JSON string "{\"$name\":\"a\"}".
+- [Compaction that would be a loss](https://morphir.finos.org/docs/spec/ir/context/policy/morphir.compact-0.1.0-draft.1/cases/loss/): A v4 type file with two fields of type F.
+- [Loss boundary: savings one byte above the overhead](https://morphir.finos.org/docs/spec/ir/context/policy/morphir.compact-0.1.0-draft.1/cases/loss-boundary-accepted/): The loss-boundary-declined file with X replaced by Y, whose name says domestic where X says primary: one byte longer, so the savings exceed the overhead by exactly one byte.
+- [Loss boundary: savings equal to the overhead](https://morphir.finos.org/docs/spec/ir/context/policy/morphir.compact-0.1.0-draft.1/cases/loss-boundary-declined/): The loss type file with its two fields of type X, a 158-byte FQName chosen so that the savings equal the envelope's overhead exactly.
+- [A name used once](https://morphir.finos.org/docs/spec/ir/context/policy/morphir.compact-0.1.0-draft.1/cases/name-used-once/): The v4-type record with a fourth field, loyalty, of type G, used once.
+- [Non-ASCII content](https://morphir.finos.org/docs/spec/ir/context/policy/morphir.compact-0.1.0-draft.1/cases/non-ascii-content/): The v4-type record with a doc string, Montant réduit après la taxe régionale.: 39 characters, three of them (é, è, é) two bytes each in UTF-8, so 42 bytes.
+- [Ordered inputs](https://morphir.finos.org/docs/spec/ir/context/policy/morphir.compact-0.1.0-draft.1/cases/ordered-inputs/): A v4 tree value file whose function takes four parameters in the order rate, amount, discount, limit: G, F, G, F. Its output has type F and its body returns the input amount.
+- [Table order](https://morphir.finos.org/docs/spec/ir/context/policy/morphir.compact-0.1.0-draft.1/cases/table-order/): A v3 tree value file that multiplies its input N by itself: N × N with morphir/SDK:basics#multiply (M), input and output of type F. It needs aliases in two tables.
+- [A tie](https://morphir.finos.org/docs/spec/ir/context/policy/morphir.compact-0.1.0-draft.1/cases/tie/): A v4 type file with two fields of type P and three of type F. P is chosen so that aliasing it saves exactly what its entry costs.
+- [v3 manifest](https://morphir.finos.org/docs/spec/ir/context/policy/morphir.compact-0.1.0-draft.1/cases/v3-manifest/): A v3 tree manifest ("formatVersion": "3.1.0"). Its envelope members are canonical strings, so it is measured as v4-manifest is.
+- [v3 module file](https://morphir.finos.org/docs/spec/ir/context/policy/morphir.compact-0.1.0-draft.1/cases/v3-module/): A v3 tree module file in the inline style: values maps total to the def payload of v3-value.
+- [v3 single file](https://morphir.finos.org/docs/spec/ir/context/policy/morphir.compact-0.1.0-draft.1/cases/v3-single-file/): A classic v3 Library with one module holding the value of v3-value. It stays one file.
+- [v3 type file](https://morphir.finos.org/docs/spec/ir/context/policy/morphir.compact-0.1.0-draft.1/cases/v3-type/): A v3 tree type file whose classic record has two fields of type F. Its name member is a canonical string; the payload under def is classic v3 JSON.
+- [v3 value file](https://morphir.finos.org/docs/spec/ir/context/policy/morphir.compact-0.1.0-draft.1/cases/v3-value/): A v3 tree value file, the classic counterpart of v4-value: one input first of type F, an output of type F, and a body that returns first.
+- [v4 manifest](https://morphir.finos.org/docs/spec/ir/context/policy/morphir.compact-0.1.0-draft.1/cases/v4-manifest/): A v4 tree manifest. A manifest names its package once and each dependency once (a reader refuses a repeated or self-naming dependency), so no package path can repeat in it.
+- [v4 module file](https://morphir.finos.org/docs/spec/ir/context/policy/morphir.compact-0.1.0-draft.1/cases/v4-module/): A v4 tree module file in the inline style: values maps total to {"access": "Public", "value": …}, the access-controlled form morphir-ir-v4-document-tree-files.json requires for an inline entry,...
+- [v4 single file](https://morphir.finos.org/docs/spec/ir/context/policy/morphir.compact-0.1.0-draft.1/cases/v4-single-file/): A v4 Library with one module holding the definition of v4-value. It stays one file.
+- [v4 type file](https://morphir.finos.org/docs/spec/ir/context/policy/morphir.compact-0.1.0-draft.1/cases/v4-type/): A v4 tree type file whose record has three fields of type F (see the policy README for F, G, P, N and M).
+- [v4 value file](https://morphir.finos.org/docs/spec/ir/context/policy/morphir.compact-0.1.0-draft.1/cases/v4-value/): A v4 tree value file with two inputs and an output of type F; the body returns the input first.
 - [IR Format Version Contract](https://morphir.finos.org/docs/spec/ir/format-version): Normative spelling, compatibility, diagnostics, and canonical ordering rules for Morphir IR formatVersion
 - [Morphir IR Specification](https://morphir.finos.org/docs/spec/ir/morphir-ir-specification): Complete specification of the Morphir Intermediate Representation (IR)
 - [Semantic IR node addresses](https://morphir.finos.org/docs/spec/ir/node-addresses): Draft V3/V4 semantic node identity, Morphir URIs, and resolution
@@ -2125,10 +2149,12 @@ Technical specifications including IR format and schemas
 Design documents, proposals, and RFCs for Morphir features
 
 - [ADR-0003: Toolchain Integration Framework](https://morphir.finos.org/docs/design/deprecated/ADR-0003-toolchain-integration): Status: Proposed Date: 2026-01-08 Authors: Morphir Team
-- [Design Pivot: Toolchain to Tasks](https://morphir.finos.org/docs/design/deprecated/design-pivot-toolchain-to-tasks): Date: 2026-01-16 Status: Active Affects: Toolchain framework, workflow configuration, tool acquisition
 - [Deprecated Designs](https://morphir.finos.org/docs/design/deprecated/): This folder contains design documents for approaches that have been superseded or abandoned. These documents are preserved for historical reference and to document decision-making rationale.
+- [Design Pivot: Toolchain to Tasks](https://morphir.finos.org/docs/design/deprecated/design-pivot-toolchain-to-tasks): Date: 2026-01-16 Status: Active Affects: Toolchain framework, workflow configuration, tool acquisition
 - [Toolchain Enablement and Target Resolution Design](https://morphir.finos.org/docs/design/deprecated/toolchain-enablement): This document captures the design decisions for how toolchains are enabled and how targets are resolved to tasks in workflows.
 - [Toolchain Integration Framework Design](https://morphir.finos.org/docs/design/deprecated/toolchain-integration-design): Status: Draft Authors: Morphir Team Created: 2026-01-08 Epic: morphir-pfi
+- [Design Drafts](https://morphir.finos.org/docs/design/draft/): This section contains the design documents for Morphir v4, organized into three primary themes.
+- [Morphir Daemon](https://morphir.finos.org/docs/design/draft/daemon/): The Morphir Daemon is a long-running service that manages workspaces, projects, builds, and provides IDE integration.
 - [Build Operations](https://morphir.finos.org/docs/design/draft/daemon/build): This document defines build orchestration, cleaning, and diagnostic operations for Morphir workspaces.
 - [CLI-Daemon Interaction](https://morphir.finos.org/docs/design/draft/daemon/cli-interaction): This document defines how the Morphir CLI communicates with the Morphir Daemon, including connection modes, transport protocols, and lifecycle management.
 - [Configuration System](https://morphir.finos.org/docs/design/draft/daemon/configuration): This module describes the Morphir configuration system design, covering project configuration, workspace configuration, and the merge/resolution rules.
@@ -2139,18 +2165,18 @@ Design documents, proposals, and RFCs for Morphir features
 - [morphir.toml Specification](https://morphir.finos.org/docs/design/draft/daemon/morphir-toml): This document provides the complete specification for the morphir.toml configuration file format.
 - [Package Management](https://morphir.finos.org/docs/design/draft/daemon/packages): This document defines the package format, registry backends, and publishing workflow for Morphir packages.
 - [Project Management](https://morphir.finos.org/docs/design/draft/daemon/projects): This document defines operations for managing projects within a Morphir workspace.
-- [Morphir Daemon](https://morphir.finos.org/docs/design/draft/daemon/): The Morphir Daemon is a long-running service that manages workspaces, projects, builds, and provides IDE integration.
 - [File Watching](https://morphir.finos.org/docs/design/draft/daemon/watching): This document defines the file watching system for Morphir workspaces, enabling automatic recompilation on source changes.
 - [Workspace Mode](https://morphir.finos.org/docs/design/draft/daemon/workspace-config): This document describes workspace-specific configuration in morphir.toml.
-- [Document Tree Protocol (JSON-RPC 2.0)](https://morphir.finos.org/docs/design/draft/document-tree-protocol/protocol): This document details the JSON-RPC 2.0 methods and notifications used by the Morphir Core Daemon to manage the Document Tree and coordinate with backends.
 - [Document Tree Protocol Design (v4)](https://morphir.finos.org/docs/design/draft/document-tree-protocol/): This is a DRAFT design document. All types and protocols are subject to change.
+- [Document Tree Protocol (JSON-RPC 2.0)](https://morphir.finos.org/docs/design/draft/document-tree-protocol/protocol): This document details the JSON-RPC 2.0 methods and notifications used by the Morphir Core Daemon to manage the Document Tree and coordinate with backends.
 - [Workflows](https://morphir.finos.org/docs/design/draft/document-tree-protocol/workflows): (TODO: This document will describe common workflows for Document Tree Protocol.)
+- [Morphir Extensions](https://morphir.finos.org/docs/design/draft/extensions/): Morphir extensions add frontends, backends, validators, and transforms without putting every provider in the CLI process. This draft describes the current implementation boundary.
 - [Extension distribution and package acquisition](https://morphir.finos.org/docs/design/draft/extensions/distribution-and-acquisition): Morphir needs two related distribution systems. Morphir packages distribute reusable logic and types for frontends to compile.
 - [Morphir Extension Protocol](https://morphir.finos.org/docs/design/draft/extensions/protocol): The Morphir Extension Protocol, abbreviated MEP, defines how a Morphir host discovers and calls independently packaged functionality.
-- [Morphir Extensions](https://morphir.finos.org/docs/design/draft/extensions/): Morphir extensions add frontends, backends, validators, and transforms without putting every provider in the CLI process. This draft describes the current implementation boundary.
 - [Tasks](https://morphir.finos.org/docs/design/draft/extensions/tasks): This document defines the task system for Morphir, modeled after mise tasks.
 - [WASM execution profiles](https://morphir.finos.org/docs/design/draft/extensions/wasm-execution-profiles): A WASM extension is one .wasm file. A host decides from the module's imports how to deliver MEP messages to it, gives it a fixed and small set of host functions, and stops it at fixed bounds.
 - [Design Agent Guidelines](https://morphir.finos.org/docs/design/draft/ir/AGENTS): Working agreement for AI agents and contributors working on Morphir v4 IR design documents.
+- [IR v4 Format](https://morphir.finos.org/docs/design/draft/ir/): This is a DRAFT design document. All types and protocols are subject to change.
 - [Annotations](https://morphir.finos.org/docs/design/draft/ir/annotations): Annotations provide a way to attach structured metadata to IR specification types. Unlike attributes, which are used for implementation-level metadata (like source locations or inferred types),...
 - [Attributes System](https://morphir.finos.org/docs/design/draft/ir/attributes): This document defines the attributes system for Morphir IR v4, replacing the generic type parameter approach with structured, semantic attributes.
 - [Decorations](https://morphir.finos.org/docs/design/draft/ir/decorations): Decorations provide a way to attach additional metadata to IR nodes without modifying the core IR structure. They are stored separately from the IR in a layered, composable system.
@@ -2162,12 +2188,10 @@ Design documents, proposals, and RFCs for Morphir features
 - [Module Structure](https://morphir.finos.org/docs/design/draft/ir/modules): Modules are containers for types and values within a package. They follow the specification/definition split pattern.
 - [Naming Module](https://morphir.finos.org/docs/design/draft/ir/naming): The naming module uses newtype wrappers for type safety, smart constructors for validation, and a canonical string format for serialization.
 - [Package Structure](https://morphir.finos.org/docs/design/draft/ir/packages): Packages are versioned collections of modules that form a distributable unit.
-- [IR v4 Format](https://morphir.finos.org/docs/design/draft/ir/): This is a DRAFT design document. All types and protocols are subject to change.
 - [Node References ($ref)](https://morphir.finos.org/docs/design/draft/ir/refs): The $ref mechanism provides structural deduplication within VFS JSON files, reducing repetition of common node patterns.
 - [Types Module](https://morphir.finos.org/docs/design/draft/ir/types): This module defines the type system for Morphir IR, including type expressions, specifications, and definitions.
 - [IR 3.1.0 and v3 document trees](https://morphir.finos.org/docs/design/draft/ir/v3-document-trees): This draft adds a minor revision of the classic IR, 3.1.0. The revision adds two things. A v3 distribution may be a Specs distribution, and a v3 distribution may be stored as a JSON or YAML document...
 - [Values Module](https://morphir.finos.org/docs/design/draft/ir/values): This module defines the value expressions, literals, patterns, and value definitions for Morphir IR.
-- [Design Drafts](https://morphir.finos.org/docs/design/draft/): This section contains the design documents for Morphir v4, organized into three primary themes.
 - [A Gherkin foundation for Morphir verification](https://morphir.finos.org/docs/design/draft/testing/gherkin-foundation): This draft adds two crates to morphir-rust and moves Morphir's black-box tests onto them:
 - [The compatibility kit with Ion as the reference encoding](https://morphir.finos.org/docs/design/draft/testing/mck-ion-reference): This draft changes how the Morphir Compatibility Kit (MCK) states a case. Today most cases spell one document once for each profile.
 - [Language syntaxes, IR inspection and IR comparison](https://morphir.finos.org/docs/design/draft/testing/syntax-and-inspect): This draft adds three capabilities to morphir-rust and a step vocabulary to the finos/morphir test features:
@@ -2186,6 +2210,7 @@ Design documents, proposals, and RFCs for Morphir features
 
 API reference and backend documentation
 
+- [Reference Documentation](https://morphir.finos.org/docs/reference/): Technical reference documentation for Morphir backends, APIs, and tools.
 - [Morphir-TypeSpec Mapping](https://morphir.finos.org/docs/reference/backends/other-platforms/morphir-typespec-mapping): This is a documentation of the mapping strategy from Morphir types to Typespec types. This document describes how types in Morphir Models are represented in Typespec.
 - [TypeScript - Morphir API](https://morphir.finos.org/docs/reference/backends/other-platforms/morphir-typescript): The purpose of this documentation is to give a user an understanding of how to use the Morphir API created for Typescript.
 - [Relational Backend](https://morphir.finos.org/docs/reference/backends/other-platforms/relational-backend): The purpose of joins is to look up extra information for each record in some relation and then use it to enrich or filter the original relation.
@@ -2215,7 +2240,6 @@ API reference and backend documentation
 - [json-schema-enabled Decorator](https://morphir.finos.org/docs/reference/json-schema/json-schema-enabled-decorator): This is a developer's guide on how the json-schema-enabled decorator works and how it is applied to:
 - [Json Schema Mappings](https://morphir.finos.org/docs/reference/json-schema/json-schema-mappings): This is a documentation of the mapping strategy from Morphir types to Json Schema. This document describes how Morphir Models maps to Json Schema. Json Schema Reference can be found here
 - [Json Schema Sample](https://morphir.finos.org/docs/reference/json-schema/json-schema-sample): Documentation for this topic.
-- [Reference Documentation](https://morphir.finos.org/docs/reference/): Technical reference documentation for Morphir backends, APIs, and tools.
 - [Table Template](https://morphir.finos.org/docs/reference/table-template): Documentation for this topic.
 - [Testing Framework Guide](https://morphir.finos.org/docs/reference/testing-framework): The purpose of this document is how we can use Testing Framework within developer server.
 - [Morphir Users' Guide](https://morphir.finos.org/docs/reference/user-guide-readme): Morphir's core purpose is to collect and store the vital business logic of an application. To fulfill that goal, Morphir provides tools to write business logic, visualize and interact with it, and...
@@ -2235,6 +2259,7 @@ Archived Go CLI preview docs; current Go tooling is in finos/morphir-go
 
 Contributing to Morphir development
 
+- [Developer Guides](https://morphir.finos.org/docs/developers/): Documentation for contributing to Morphir and advanced development topics.
 - [Governance Policies](https://morphir.finos.org/docs/developers/contribution-and-governance-policies): This document describes the contribution process and governance policies of the FINOS Morphir project.
 - [Contributing to Morphir](https://morphir.finos.org/docs/developers/contributing-to-morphir): Morphir contains a few components for different aspects of the development process. These can be organized into the following:
 - [Contribution Guide](https://morphir.finos.org/docs/developers/contribution-guide): The purpose of this document is to make it easier for new contributors to get up-to-speed on the project.
@@ -2251,7 +2276,6 @@ Contributing to Morphir development
 - [Morphir Developers' Guide](https://morphir.finos.org/docs/developers/morphir-developers-guide): The purpose of the document is to provide a detailed explanation of how various Morphir code artefacts work. It also documents the standard coding practices adopted for the Morphir project.
 - [OpenSpec change proposals](https://morphir.finos.org/docs/developers/openspec-workflow): The umbrella repository uses the shared html-design bundle from Mission Control. A new change produces a proposal, capability specs, a standalone design.html with inline CSS and SVG, and...
 - [Publishing the Elm package](https://morphir.finos.org/docs/developers/publishing-elm-package): This document describes how maintainers can push new releases of morphir-elm into NPM and the Elm package repo.
-- [Developer Guides](https://morphir.finos.org/docs/developers/): Documentation for contributing to Morphir and advanced development topics.
 - [Release Retrospective: v0.4.0-alpha.1](https://morphir.finos.org/docs/developers/release-retrospective-v0.4.0-alpha.1): This retrospective covers a Go-based Morphir CLI alpha release when Go tooling was published from finos/morphir. Go CLI releases are now tracked in finos/morphir-go.
 
 ### Architecture Decisions
@@ -2272,19 +2296,19 @@ Architecture Decision Records (ADRs)
 
 Community resources and guidelines
 
+- [Community](https://morphir.finos.org/docs/community/): Join the Morphir community and access helpful resources.
 - [Code of Conduct](https://morphir.finos.org/docs/community/code-of-conduct): In the interest of fostering an open and welcoming environment, we as contributors and maintainers pledge to making participation in our project and our community a harassment-free experience for...
 - [FAQs](https://morphir.finos.org/docs/community/faqs): Documentation for this topic.
 - [LLM-Friendly Documentation](https://morphir.finos.org/docs/community/llms-txt): Access Morphir documentation in LLM-optimized formats
 - [Media About Morphir](https://morphir.finos.org/docs/community/media-about-morphir): If you're interested in learning more about the project, Morphir Resource Centre, has many links.
 - [Morphir Community](https://morphir.finos.org/docs/community/morphir-community): Morphir's success will depend on its community.
-- [Community](https://morphir.finos.org/docs/community/): Join the Morphir community and access helpful resources.
 
 ### Use Cases
 
 Real-world examples and applications
 
-- [The Morphir Background Story](https://morphir.finos.org/docs/use-cases/background-story): Morphir evolved from years of frustration trying to work around technical limitations to adequately model business concepts.
 - [Use Cases](https://morphir.finos.org/docs/use-cases/): Real-world applications and domain-specific examples of Morphir.
+- [The Morphir Background Story](https://morphir.finos.org/docs/use-cases/background-story): Morphir evolved from years of frustration trying to work around technical limitations to adequately model business concepts.
 - [Automating RegTech](https://morphir.finos.org/docs/use-cases/regtech-modeling): There are a number of highly regulated industries that must adhere to complex regulations from various regulatory bodies.
 
 ## JSON Schema Specifications
