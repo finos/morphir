@@ -1,0 +1,42 @@
+{
+  "$schema": "https://morphir.finos.org/schemas/local-toolchains/0.1.0-preview.6/candidate.schema.json",
+  "origin": "release-checksum",
+  "implementation": "dotnet",
+  "deployment": "self-contained",
+  "platform": "linux-arm64",
+  "version": "0.4.0-alpha.5+ffa31bd0423c9da857004a50adef917617b260c1",
+  "sourceCommit": "ffa31bd0423c9da857004a50adef917617b260c1",
+  "buildIdentity": "Source ffa31bd0423c9da857004a50adef917617b260c1; working tree clean: True; packed at 2026-11-12T09:30:00.0000000+00:00",
+  "sourceRepository": "https://github.com/finos/morphir-dotnet",
+  "archive": {
+    "format": "tar-gzip",
+    "sha256": "d56b8efaf10afa7e6c5cf185cec7ec6ffa76d8e4b9aadee3408e3c43079ff84f",
+    "bytes": 58123456
+  },
+  "entryPoint": {
+    "path": "morphir",
+    "sha256": "ff92c14b10a6cfdb70e4b88dc7403bc7cfc3c66b1c0df76fcc54251ee2b383bf"
+  },
+  "files": [
+    {
+      "path": "Morphir.Managed.dll",
+      "bytes": 1048576,
+      "sha256": "942e9f51b5422551fd999a7d4e2fbf8308663797cfd29ddbe1d69e8ef747c93b"
+    },
+    {
+      "path": "libcoreclr.so",
+      "bytes": 6815744,
+      "sha256": "00ce906c8a271aed1ffc8559f74282330ca3692a76e3ec0505bfde174ed162fb"
+    },
+    {
+      "path": "morphir",
+      "bytes": 98304,
+      "sha256": "ff92c14b10a6cfdb70e4b88dc7403bc7cfc3c66b1c0df76fcc54251ee2b383bf"
+    }
+  ],
+  "extensions": {
+    "selectionSha256": "a3f6f6d3a70a215f4529c5debb3c70984463c2d939286f748a9bcc2853e0f46f",
+    "frontendId": "org.finos.morphir.fsharp-frontend",
+    "backendId": "org.finos.morphir.fsharp-backend"
+  }
+}

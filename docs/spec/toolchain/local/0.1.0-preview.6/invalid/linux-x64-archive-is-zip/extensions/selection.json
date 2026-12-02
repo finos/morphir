@@ -1,0 +1,21 @@
+{
+  "$schema": "https://morphir.finos.org/schemas/toolchains/0.1.0-preview.1/selection.schema.json",
+  "extensions": [
+    {
+      "extensionId": "org.finos.morphir.fsharp-backend",
+      "version": "0.4.0-alpha.5",
+      "runtime": "process",
+      "platforms": {
+        "linux-x64": "5630839445784661e21bab44ba47d92b26aa7827c4be9111b65a20fb3c46984d"
+      }
+    },
+    {
+      "extensionId": "org.finos.morphir.fsharp-frontend",
+      "version": "0.4.0-alpha.5",
+      "runtime": "process",
+      "platforms": {
+        "linux-x64": "9c16826c0ac77342cb6db81d10c209ca06b662549ed0680988ffb820c3025325"
+      }
+    }
+  ]
+}

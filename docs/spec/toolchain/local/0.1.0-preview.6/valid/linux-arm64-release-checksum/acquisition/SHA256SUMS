@@ -1,0 +1,10 @@
+d56b8efaf10afa7e6c5cf185cec7ec6ffa76d8e4b9aadee3408e3c43079ff84f  morphir-dotnet-0.4.0-alpha.5-self-contained-linux-arm64.tar.gz
+a3f6f6d3a70a215f4529c5debb3c70984463c2d939286f748a9bcc2853e0f46f  morphir-extensions-linux-arm64.json
+ba91821e8274b5dd0ce391809e5004cddab47833edfd94c4d25bc6a52937ccb5  morphir-fsharp-backend-0.4.0-alpha.5-linux-arm64.manifest
+fb7df7a94c796b010e42825417d5f8af6f91cad08fb38da33f2c18d4d86732f1  morphir-fsharp-backend-0.4.0-alpha.5-linux-arm64.release.json
+631a81af80a24ab44e214424cc8e652eccf8f2ac88ad4dc343803bb583e8aaca  morphir-fsharp-backend-0.4.0-alpha.5-linux-arm64.tar.gz
+f0d0561b2fd8f8b0beb34e5115ac38467be8806a22666547ea95a20e6f8e45ac  morphir-fsharp-frontend-0.4.0-alpha.5-linux-arm64.manifest
+843d9f26cc895116465d9d2ae792f767ea17ca50ecf15287697dbbbfc8894d73  morphir-fsharp-frontend-0.4.0-alpha.5-linux-arm64.release.json
+26e3eb0554e3129286ed817dac0ce62073c627481ea338777e829fae733a502f  morphir-fsharp-frontend-0.4.0-alpha.5-linux-arm64.tar.gz
+58c173083a9183588b781f4f9c7a25bb89ef3e7cd4a86db82a8c7a1c25ceebee  morphir-host-candidate-linux-arm64.json
+8328d0c6ca244b3573a91d60233e70e559d68a96f62049dc36a19185566f8964  morphir-toolchain-linux-arm64.json
