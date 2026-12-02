@@ -460,7 +460,7 @@ describe("publication gate", () => {
 	test("the pinned source is its own release: newer than every v* tag, nothing unreleased", () => {
 		const changelog = read(`${config.source.submodule}/CHANGELOG.md`);
 		const version = changelogReleaseVersion(changelog);
-		expect(version).toBe("0.5.0-alpha.6");
+		expect(version).toBe("0.5.0-alpha.7");
 		const tags = ["v0.4.0-alpha.4", "v0.4.0-alpha.7", "v0.4.0-beta.12"];
 		const released = { ...config, source: { ...config.source, candidate: undefined } };
 		// With the source's tag v<version> on the pinned commit, nothing blocks publication.
@@ -615,24 +615,25 @@ describe("morphirup and the setup toolchain", () => {
 		for (const rid of config.morphirup.platforms) expect(config.platforms.map(p => p.rid)).toContain(rid);
 	});
 
-	test("the asset names are exactly the finos/morphir-dotnet v0.5.0-alpha.1 release's, without its legacy CLI names", () => {
-		// Read from the published finos/morphir-dotnet v0.5.0-alpha.1 release: every asset but morphir-<rid>[-v<v>.tar.gz].
+	test("the asset names match every morphirup manager and toolchain platform contract, without legacy CLI names", () => {
+		const toolchains = ["linux-arm64", "linux-x64", "osx-arm64", "win-arm64", "win-x64"];
+		const ext = (rid: string) => (rid.startsWith("win-") ? "zip" : "tar.gz");
 		const published = [
 			"SHA256SUMS",
-			"morphir-dotnet-0.5.0-alpha.1-self-contained-osx-arm64.tar.gz", "morphir-dotnet-0.5.0-alpha.1-self-contained-win-arm64.zip", "morphir-dotnet-0.5.0-alpha.1-self-contained-win-x64.zip",
-			"morphir-extensions-osx-arm64.json", "morphir-extensions-win-arm64.json", "morphir-extensions-win-x64.json",
-			...["osx-arm64", "win-arm64", "win-x64"].flatMap(rid => ["backend", "frontend"].flatMap(role => [`morphir-fsharp-${role}-0.5.0-alpha.1-${rid}.manifest`, `morphir-fsharp-${role}-0.5.0-alpha.1-${rid}.release.json`, `morphir-fsharp-${role}-0.5.0-alpha.1-${rid}.${rid === "osx-arm64" ? "tar.gz" : "zip"}`])),
-			"morphir-host-candidate-osx-arm64.json", "morphir-host-candidate-win-arm64.json", "morphir-host-candidate-win-x64.json",
-			"morphir-toolchain-osx-arm64.json", "morphir-toolchain-win-arm64.json", "morphir-toolchain-win-x64.json",
-			"morphirup-linux-arm64", "morphirup-linux-arm64-v0.5.0-alpha.1.tar.gz", "morphirup-linux-x64", "morphirup-linux-x64-v0.5.0-alpha.1.tar.gz",
-			"morphirup-osx-arm64", "morphirup-osx-arm64-v0.5.0-alpha.1.tar.gz", "morphirup-v0.5.0-alpha.1-THIRD-PARTY-NOTICES.txt", "morphirup-v0.5.0-alpha.1.sha256",
-			"morphirup-win-arm64-v0.5.0-alpha.1.tar.gz", "morphirup-win-arm64.exe", "morphirup-win-x64-v0.5.0-alpha.1.tar.gz", "morphirup-win-x64.exe",
+			...toolchains.map(rid => `morphir-dotnet-0.5.0-alpha.7-self-contained-${rid}.${ext(rid)}`),
+			...toolchains.map(rid => `morphir-extensions-${rid}.json`),
+			...toolchains.flatMap(rid => ["backend", "frontend"].flatMap(role => [`morphir-fsharp-${role}-0.5.0-alpha.7-${rid}.manifest`, `morphir-fsharp-${role}-0.5.0-alpha.7-${rid}.release.json`, `morphir-fsharp-${role}-0.5.0-alpha.7-${rid}.${ext(rid)}`])),
+			...toolchains.map(rid => `morphir-host-candidate-${rid}.json`),
+			...toolchains.map(rid => `morphir-toolchain-${rid}.json`),
+			"morphirup-linux-arm64", "morphirup-linux-arm64-v0.5.0-alpha.7.tar.gz", "morphirup-linux-x64", "morphirup-linux-x64-v0.5.0-alpha.7.tar.gz",
+			"morphirup-osx-arm64", "morphirup-osx-arm64-v0.5.0-alpha.7.tar.gz", "morphirup-v0.5.0-alpha.7-THIRD-PARTY-NOTICES.txt", "morphirup-v0.5.0-alpha.7.sha256",
+			"morphirup-win-arm64-v0.5.0-alpha.7.tar.gz", "morphirup-win-arm64.exe", "morphirup-win-x64-v0.5.0-alpha.7.tar.gz", "morphirup-win-x64.exe",
 		];
-		expect(published).toHaveLength(43);
-		expect(morphirupAssetNames(config.morphirup, "0.5.0-alpha.1").map(n => n.asset).sort()).toEqual([...published].sort());
+		expect(published).toHaveLength(63);
+		expect(morphirupAssetNames(config.morphirup, "0.5.0-alpha.7").map(n => n.asset).sort()).toEqual([...published].sort());
 		// A host archive is the self-contained offering's name on its platform, so the release attaches it once.
-		for (const rid of config.morphirup.toolchainPlatforms) expect(published).toContain(hostArchiveName(rid, "0.5.0-alpha.1"));
-		expect(morphirupManagerNames("win-arm64", "0.5.0-alpha.1")).toEqual({ executable: "morphirup-win-arm64.exe", tarball: "morphirup-win-arm64-v0.5.0-alpha.1.tar.gz", entry: "win-arm64/morphirup.exe" });
+		for (const rid of config.morphirup.toolchainPlatforms) expect(published).toContain(hostArchiveName(rid, "0.5.0-alpha.7"));
+		expect(morphirupManagerNames("win-arm64", "0.5.0-alpha.7")).toEqual({ executable: "morphirup-win-arm64.exe", tarball: "morphirup-win-arm64-v0.5.0-alpha.7.tar.gz", entry: "win-arm64/morphirup.exe" });
 	});
 
 	test("the flattened assets must be exactly the contract's, listed with their bytes, with host archives that are the offerings", () => {
@@ -650,12 +651,12 @@ describe("morphirup and the setup toolchain", () => {
 			return dir;
 		};
 		const ok = morphirupAssets(config.morphirup, "1.0.0", fresh("ok"), offerings);
-		expect(ok).toHaveLength(43);
+		expect(ok).toHaveLength(63);
 		expect(ok.find(a => a.asset === "morphirup-win-x64.exe")).toMatchObject({ role: "manager", platform: "win-x64" });
 
 		const extra = fresh("extra");
-		writeFileSync(path.join(extra, "morphir-extensions-linux-x64.json"), "{}");
-		expect(() => morphirupAssets(config.morphirup, "1.0.0", extra, offerings)).toThrow("unexpected morphirup asset morphir-extensions-linux-x64.json");
+		writeFileSync(path.join(extra, "morphir-extensions-osx-x64.json"), "{}");
+		expect(() => morphirupAssets(config.morphirup, "1.0.0", extra, offerings)).toThrow("unexpected morphirup asset morphir-extensions-osx-x64.json");
 		const missing = fresh("missing");
 		rmSync(path.join(missing, "morphir-toolchain-win-arm64.json"));
 		expect(() => morphirupAssets(config.morphirup, "1.0.0", missing, offerings)).toThrow("missing morphirup asset morphir-toolchain-win-arm64.json");
@@ -784,17 +785,18 @@ describe("morphirup and the setup toolchain", () => {
 			`on:\n  workflow_call:\n    inputs:\n      repository: { type: string }\n      ref: { type: string }\n      rid: { type: string }\n      os: { type: string }\n      configuration: { type: string }\n      toolchain: { type: boolean }\n      upload-host-offering: { type: boolean }\n      retention-days: { type: number }\njobs:\n  build:\n    steps:\n      - uses: actions/upload-artifact@v6\n        if: ${condition}\n        with:\n          name: morphir-dotnet-self-contained-\${{ inputs.rid }}\n          path: |\n            ${files}\n`;
 		writeFileSync(path.join(workflows, "cli-offering.yml"), offering);
 		const releaseText = read(".github/workflows/release.yml");
-		writeFileSync(path.join(workflows, "morphirup-build.yml"), upload("inputs.upload-host-offering && (inputs.rid == 'win-x64' || inputs.rid == 'win-arm64' || (inputs.rid == 'osx-arm64' && inputs.toolchain))"));
+		const allCondition = "inputs.rid == 'win-x64' || inputs.rid == 'win-arm64' || ((inputs.rid == 'osx-arm64' || inputs.rid == 'linux-x64' || inputs.rid == 'linux-arm64') && inputs.toolchain)";
+		writeFileSync(path.join(workflows, "morphirup-build.yml"), upload(`inputs.upload-host-offering && (${allCondition})`));
 		expect(sourceInterfaceProblems(fake, config, releaseText)).toEqual([]);
 		// As the pinned source writes it: the condition on a describing step, the upload on that step's outcome.
-		const referenced = upload("steps.host-offering.outcome == 'success'").replace("    steps:\n", "    steps:\n      - id: host-offering\n        if: inputs.upload-host-offering && (inputs.rid == 'win-x64' || inputs.rid == 'win-arm64' || (inputs.rid == 'osx-arm64' && inputs.toolchain))\n        run: echo\n");
+		const referenced = upload("steps.host-offering.outcome == 'success'").replace("    steps:\n", `    steps:\n      - id: host-offering\n        if: inputs.upload-host-offering && (${allCondition})\n        run: echo\n`);
 		writeFileSync(path.join(workflows, "morphirup-build.yml"), referenced);
 		expect(sourceInterfaceProblems(fake, config, releaseText)).toEqual([]);
 		writeFileSync(path.join(workflows, "morphirup-build.yml"), upload("inputs.upload-host-offering && (inputs.rid == 'win-x64' || inputs.rid == 'osx-arm64')"));
-		expect(sourceInterfaceProblems(fake, config, releaseText).join()).toContain("not exactly win-x64, win-arm64, osx-arm64");
-		writeFileSync(path.join(workflows, "morphirup-build.yml"), upload("inputs.rid == 'win-x64' || inputs.rid == 'win-arm64' || inputs.rid == 'osx-arm64'"));
+		expect(sourceInterfaceProblems(fake, config, releaseText).join()).toContain("not exactly win-x64, win-arm64, osx-arm64, linux-x64, linux-arm64");
+		writeFileSync(path.join(workflows, "morphirup-build.yml"), upload(allCondition));
 		expect(sourceInterfaceProblems(fake, config, releaseText).join()).toContain("without depending on upload-host-offering");
-		writeFileSync(path.join(workflows, "morphirup-build.yml"), upload("inputs.upload-host-offering && (inputs.rid == 'win-x64' || inputs.rid == 'win-arm64' || inputs.rid == 'osx-arm64')", "a.zip"));
+		writeFileSync(path.join(workflows, "morphirup-build.yml"), upload(`inputs.upload-host-offering && (${allCondition})`, "a.zip"));
 		expect(sourceInterfaceProblems(fake, config, releaseText).join()).toContain("carries no .build-launch.json");
 		writeFileSync(path.join(workflows, "morphirup-build.yml"), "on:\n  workflow_call:\n    inputs:\n      rid: { type: string }\njobs: {}\n");
 		const problems = sourceInterfaceProblems(fake, config, releaseText).join("\n");

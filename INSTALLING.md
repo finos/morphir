@@ -119,15 +119,16 @@ and `Morphir.Diagrams.Slides` (PowerPoint, OpenDocument, Google Slides and revea
 and SHA-256 against that release's `SHA256SUMS`, and installs them under your Morphir Home (`MORPHIR_HOME`, or
 `~/.morphir`). `morphirup run` then runs them with no network access.
 
-Release setup works on Windows x64, Windows ARM64 and macOS ARM64 (Apple silicon). Older releases attach no macOS
-toolchain, so on a Mac use a current release. Intel macOS is not supported. On Linux, `morphirup` installs and runs,
-but `setup` is not supported yet: install the CLI itself from a [release archive](#install-a-release-archive) or as
-the [.NET tool](#install-the-net-tool).
+Release setup works on Windows x64, Windows ARM64, macOS ARM64 (Apple silicon), and GNU/Linux (glibc) x64 and ARM64
+(from `v0.5.0-alpha.7` for Linux; older releases attach no macOS or Linux toolchain, so use a current release). Intel
+macOS and musl-based Linux are not supported for `morphirup setup`: install the CLI itself from a
+[release archive](#install-a-release-archive) or as the [.NET tool](#install-the-net-tool).
 
 `morphirup` and its setup toolchains are published on the [finos/morphir releases](https://github.com/finos/morphir/releases),
-beside the CLI, from `v0.5.0-alpha.2` on. `v0.5.0-alpha.1` has the CLI only; its `morphirup` is on the
+beside the CLI, from `v0.5.0-alpha.2` on (with Linux x64 and Linux ARM64 setup toolchains from `v0.5.0-alpha.7`).
+`v0.5.0-alpha.1` has the CLI only; its `morphirup` is on the
 [finos/morphir-dotnet `v0.5.0-alpha.1` release](https://github.com/finos/morphir-dotnet/releases/tag/v0.5.0-alpha.1).
-Install it with the script for your system. On macOS, or on Linux (install only, as above):
+Install it with the script for your system. On macOS or Linux:
 
 ```shell
 curl -fsSL https://raw.githubusercontent.com/finos/morphir-dotnet/main/scripts/install-morphirup.sh | sh
@@ -145,7 +146,8 @@ matches the release's `morphirup-v<version>.sha256`. It installs into `~/.local/
 to the shell script or set `MORPHIRUP_VERSION`; run the script with `--help` for its other options.
 
 To install by hand instead, download the manager for your platform (`morphirup-win-x64.exe`,
-`morphirup-win-arm64.exe` or `morphirup-osx-arm64`) and `morphirup-v<version>.sha256` from the
+`morphirup-win-arm64.exe`, `morphirup-osx-arm64`, `morphirup-linux-x64` or `morphirup-linux-arm64`) and
+`morphirup-v<version>.sha256` from the
 [release](https://github.com/finos/morphir/releases) you want, check the manager's SHA-256 against its line in that
 file, rename it to `morphirup` (`morphirup.exe` on Windows) and put it on `PATH`.
 
