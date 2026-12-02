@@ -1,0 +1,20 @@
+{
+  "$schema": "https://morphir.finos.org/schemas/local-toolchains/0.1.0-preview.6/receipt.schema.json",
+  "origin": "local-developer",
+  "implementation": "dotnet",
+  "deployment": "self-contained",
+  "platform": "linux-x64",
+  "version": "0.4.0-alpha.5+ffa31bd0423c9da857004a50adef917617b260c1",
+  "sourceCommit": "ffa31bd0423c9da857004a50adef917617b260c1",
+  "buildIdentity": "Source ffa31bd0423c9da857004a50adef917617b260c1; working tree clean: True; packed at 2026-11-12T09:30:00.0000000+00:00",
+  "candidateSha256": "d634ff48f41d5f8a13575a6a8fe01acf0f1557946eed52b281ec768dd415e46f",
+  "archiveSha256": "be686a1f7a7ea12157e474657e08ae38f973dfbc9700911644f3979a20187c9c",
+  "installationPath": "store/tools/sha256/be686a1f7a7ea12157e474657e08ae38f973dfbc9700911644f3979a20187c9c",
+  "entryPoint": {
+    "path": "morphir",
+    "sha256": "04befc3351e15e7b0e238378f672f178a17366e8d24e0910eafc6a24e38bf734"
+  },
+  "owner": "manager-owned",
+  "readiness": "workflow-verified",
+  "generationSha256": "48f33cb7bb524e6b5701627ce2382934ac66dee18905536a37fe0f1568b6745b"
+}

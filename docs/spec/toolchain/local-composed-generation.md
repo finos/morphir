@@ -267,9 +267,10 @@ Runtime adoption, security/interop review, exact portable-lock CI restore,
 authenticated acquisition and the remaining platforms/offerings still require
 their own evidence. This contract is not production-release qualification.
 
-[`local-toolchains/0.1.0-preview.5`](./local-platforms-and-release-bundle.md),
-the current version of the family, adds `win-arm64` and `osx-arm64`, the
-`tar-gzip` archive format for `osx-arm64`, the `release-checksum` origin and
-the release bundle, with releases from finos/morphir. It follows preview.4,
-whose releases come from finos/morphir-dotnet, and the Windows-only preview.3.
-Preview.2, preview.3 and preview.4 are unchanged.
+[`local-toolchains/0.1.0-preview.6`](./local-platforms-and-release-bundle.md),
+the current version of the family, adds `win-arm64`, `osx-arm64`, `linux-x64`
+and `linux-arm64`, the `tar-gzip` archive format for Unix platforms, the
+`release-checksum` origin and the release bundle, with releases from
+finos/morphir. It follows preview.5 (Windows and macOS ARM64 from
+finos/morphir), preview.4 (releases from finos/morphir-dotnet) and the
+Windows-only preview.3. Preview.2 through preview.5 are unchanged.

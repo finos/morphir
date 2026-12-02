@@ -1,0 +1,7 @@
+{
+  "$schema": "https://morphir.finos.org/schemas/local-toolchains/0.1.0-preview.6/selection.schema.json",
+  "origin": "release-checksum",
+  "generationSha256": "6f0aadc90974e2e5ec665f51ac41da5eb457e2eb133e195b2c1c2bb178cf92fa",
+  "receiptSha256": "8c94fcbfaf2d13a943233409e44e51b21c332ec66ae188aa42e441ed04d763de",
+  "receiptPath": "toolchains/generations/6f0aadc90974e2e5ec665f51ac41da5eb457e2eb133e195b2c1c2bb178cf92fa/receipt.json"
+}

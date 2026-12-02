@@ -1,0 +1,71 @@
+{
+  "$schema": "https://morphir.finos.org/schemas/local-toolchains/0.1.0-preview.6/bundle.schema.json",
+  "version": "0.4.0-alpha.5",
+  "sourceCommit": "ffa31bd0423c9da857004a50adef917617b260c1",
+  "platform": "linux-x64",
+  "assets": [
+    {
+      "name": "morphir-host-candidate-linux-x64.json",
+      "role": "host-candidate",
+      "bytes": 1536,
+      "sha256": "4194f87757b0dd48ee14d48e1c608329122479a362c984449ebb72a3ad99667f",
+      "url": "https://github.com/finos/morphir/releases/download/v0.4.0-alpha.5/morphir-host-candidate-linux-x64.json"
+    },
+    {
+      "name": "morphir-dotnet-0.4.0-alpha.5-self-contained-linux-x64.tar.gz",
+      "role": "host-archive",
+      "bytes": 58123456,
+      "sha256": "5a0ab1987ae76535053b00e8ff19b156747d594fb619ea885ea1ba4cefd671da",
+      "url": "https://github.com/finos/morphir/releases/download/v0.4.0-alpha.5/morphir-dotnet-0.4.0-alpha.5-self-contained-linux-x64.tar.gz"
+    },
+    {
+      "name": "morphir-extensions-linux-x64.json",
+      "role": "selection",
+      "bytes": 623,
+      "sha256": "21331608c5191fb2e305fd3b61aa9ee5f5ea38d88acaf65d0c5ff608c9912577",
+      "url": "https://github.com/finos/morphir/releases/download/v0.4.0-alpha.5/morphir-extensions-linux-x64.json"
+    },
+    {
+      "name": "morphir-fsharp-frontend-0.4.0-alpha.5-linux-x64.release.json",
+      "role": "frontend-release",
+      "bytes": 2048,
+      "sha256": "843d9f26cc895116465d9d2ae792f767ea17ca50ecf15287697dbbbfc8894d73",
+      "url": "https://github.com/finos/morphir/releases/download/v0.4.0-alpha.5/morphir-fsharp-frontend-0.4.0-alpha.5-linux-x64.release.json"
+    },
+    {
+      "name": "morphir-fsharp-frontend-0.4.0-alpha.5-linux-x64.manifest",
+      "role": "frontend-manifest",
+      "bytes": 4096,
+      "sha256": "f0d0561b2fd8f8b0beb34e5115ac38467be8806a22666547ea95a20e6f8e45ac",
+      "url": "https://github.com/finos/morphir/releases/download/v0.4.0-alpha.5/morphir-fsharp-frontend-0.4.0-alpha.5-linux-x64.manifest"
+    },
+    {
+      "name": "morphir-fsharp-frontend-0.4.0-alpha.5-linux-x64.tar.gz",
+      "role": "frontend-archive",
+      "bytes": 30000000,
+      "sha256": "fe6ad342814d4768cad3eee634347b3b39b463022d553d5b2735fc8b19137fa3",
+      "url": "https://github.com/finos/morphir/releases/download/v0.4.0-alpha.5/morphir-fsharp-frontend-0.4.0-alpha.5-linux-x64.tar.gz"
+    },
+    {
+      "name": "morphir-fsharp-backend-0.4.0-alpha.5-linux-x64.release.json",
+      "role": "backend-release",
+      "bytes": 2048,
+      "sha256": "fb7df7a94c796b010e42825417d5f8af6f91cad08fb38da33f2c18d4d86732f1",
+      "url": "https://github.com/finos/morphir/releases/download/v0.4.0-alpha.5/morphir-fsharp-backend-0.4.0-alpha.5-linux-x64.release.json"
+    },
+    {
+      "name": "morphir-fsharp-backend-0.4.0-alpha.5-linux-x64.manifest",
+      "role": "backend-manifest",
+      "bytes": 4096,
+      "sha256": "ba91821e8274b5dd0ce391809e5004cddab47833edfd94c4d25bc6a52937ccb5",
+      "url": "https://github.com/finos/morphir/releases/download/v0.4.0-alpha.5/morphir-fsharp-backend-0.4.0-alpha.5-linux-x64.manifest"
+    },
+    {
+      "name": "morphir-fsharp-backend-0.4.0-alpha.5-linux-x64.tar.gz",
+      "role": "backend-archive",
+      "bytes": 30000000,
+      "sha256": "148bced28d6343495f4d1c05e8ddbdda1a56423e690afeea4d2162742e2e5771",
+      "url": "https://github.com/finos/morphir/releases/download/v0.4.0-alpha.5/morphir-fsharp-backend-0.4.0-alpha.5-linux-x64.tar.gz"
+    }
+  ]
+}
