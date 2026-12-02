@@ -105,10 +105,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.release-info.outputs.offerings) }}
-    uses: finos/morphir-dotnet/.github/workflows/cli-offering.yml@b7b8755a8b94cb8dfb327d16a1e1d22ef9792673
+    uses: finos/morphir-dotnet/.github/workflows/cli-offering.yml@81cb1d8a71276190e87ac78bf4ba4e2a497b986a
     with:
       repository: finos/morphir-dotnet
-      ref: b7b8755a8b94cb8dfb327d16a1e1d22ef9792673
+      ref: 81cb1d8a71276190e87ac78bf4ba4e2a497b986a
       deployment: ${{ matrix.deployment }}
       rid: ${{ matrix.rid }}
       os: ${{ matrix.runner }}
@@ -128,10 +128,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.release-info.outputs.morphirup) }}
-    uses: finos/morphir-dotnet/.github/workflows/morphirup-build.yml@b7b8755a8b94cb8dfb327d16a1e1d22ef9792673
+    uses: finos/morphir-dotnet/.github/workflows/morphirup-build.yml@81cb1d8a71276190e87ac78bf4ba4e2a497b986a
     with:
       repository: finos/morphir-dotnet
-      ref: b7b8755a8b94cb8dfb327d16a1e1d22ef9792673
+      ref: 81cb1d8a71276190e87ac78bf4ba4e2a497b986a
       rid: ${{ matrix.rid }}
       os: ${{ matrix.runner }}
       configuration: Release

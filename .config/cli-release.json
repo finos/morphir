@@ -3,7 +3,7 @@
 	"source": {
 		"repository": "https://github.com/finos/morphir-dotnet",
 		"submodule": "ecosystem/morphir-dotnet",
-		"commit": "b7b8755a8b94cb8dfb327d16a1e1d22ef9792673"
+		"commit": "81cb1d8a71276190e87ac78bf4ba4e2a497b986a"
 	},
 	"tagPrefix": "v",
 	"kit": "spec/ir/mck",
@@ -24,7 +24,7 @@
 	"morphirup": {
 		"$comment": "The toolchain manager and the setup toolchain, built by the pinned source's own .github/workflows/morphirup-build.yml and attached under the names a finos/morphir-dotnet release of the same version gives them. platforms are build/Helpers/MorphirupRelease.cs Platforms; toolchainPlatforms are build/Helpers/ReleaseAssets.cs WindowsToolchainPlatforms. On a toolchain platform the self-contained offering is the toolchain job's host archive, the bytes its candidate, bundle and SHA256SUMS name, so cli-offering.yml does not build it there. setupJourney is the source's acquired setup test group, which morphirup-build.yml runs on each toolchain platform's own runner.",
 		"platforms": ["linux-x64", "linux-arm64", "win-x64", "win-arm64", "osx-arm64"],
-		"toolchainPlatforms": ["win-x64", "win-arm64", "osx-arm64"],
+		"toolchainPlatforms": ["win-x64", "win-arm64", "osx-arm64", "linux-x64", "linux-arm64"],
 		"setupJourney": "WindowsReleaseSetup"
 	},	"legacyAliases": {
 		"of": "native-aot",

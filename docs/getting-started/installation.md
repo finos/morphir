@@ -17,7 +17,7 @@ Morphir has two sets of command-line tools:
 The quickest way to start is `morphirup`, the Morphir toolchain manager. It installs the CLI and its F# frontend and
 backend for a project, and needs no .NET installation. Install it with the script for your system.
 
-On macOS, or on Linux (install only; see below):
+On macOS or Linux:
 
 ```shell
 curl -fsSL https://raw.githubusercontent.com/finos/morphir-dotnet/main/scripts/install-morphirup.sh | sh
@@ -38,8 +38,8 @@ morphirup setup --yes
 morphirup run -- compile
 ```
 
-`morphirup setup` works on Windows x64, Windows ARM64 and macOS on Apple silicon, and is experimental. On Linux the
-script installs `morphirup`, but `setup` is not supported yet. On Linux, on Intel macOS, or to install `morphir` on
+`morphirup setup` works on Windows x64, Windows ARM64, macOS on Apple silicon, and GNU/Linux (glibc) x64 and ARM64
+(from `v0.5.0-alpha.7` for Linux), and is experimental. On Intel macOS, on musl Linux, or to install `morphir` on
 its own, download a release archive or install the `Morphir.Tool` .NET tool.
 [Installing Morphir](https://github.com/finos/morphir/blob/main/INSTALLING.md) covers every option, the platforms
 and the system requirements.
