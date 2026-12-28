@@ -25,7 +25,7 @@
 		"check:schema-sync": "node scripts/check-config-schema-sync.js"
 	},
 	"dependencies": {
-		"effect": "4.0.4",
+		"effect": "4.2.2",
 		"ajv": "^8.20.0",
 		"ajv-formats": "^3.0.1",
 		"@cmfcmf/docusaurus-search-local": "^2.0.0",
@@ -48,7 +48,7 @@
 		"@docusaurus/module-type-aliases": "^3.9.2",
 		"@docusaurus/tsconfig": "^3.9.2",
 		"js-yaml": "^5.0.0",
-		"typescript": "~7.0.0"
+		"typescript": "~7.1.0"
 	},
 	"browserslist": {
 		"production": [
