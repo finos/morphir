@@ -332,7 +332,7 @@ not regenerate expected admission outcomes from the implementation under test.
 [`wasm-host.cases.json`](wasm-host.cases.json) qualifies a WASM extension host
 against the execution profile contract,
 [`../wasm-execution-profiles.json`](../wasm-execution-profiles.json), version
-`0.1.0-draft.1`. Each case names one crafted module in
+`0.1.0-draft.2`. Each case names one crafted module in
 [`fixtures/wasm/`](fixtures/wasm/), the profile it applies to, the ABI the
 runner declares, any worker options, the frames the runner sends, and the
 observation it expects. A runner drives the host through its worker mode,

@@ -1,7 +1,7 @@
 {
 	"kit": "morphir/mep-wasm-host-kit",
 	"version": "0.1.0-draft.1",
-	"contract": { "id": "morphir/mep-wasm-execution-profiles", "version": "0.1.0-draft.1", "path": "spec/mep/wasm-execution-profiles.json" },
+	"contract": { "id": "morphir/mep-wasm-execution-profiles", "version": "0.1.0-draft.2", "path": "spec/mep/wasm-execution-profiles.json" },
 	"assembler": { "package": "wabt", "version": "1.0.39", "features": ["threads", "memory64", "multi_memory"] },
 	"deadlineMarginSeconds": 2,
 	"conventions": {
