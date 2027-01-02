@@ -3,7 +3,7 @@
   "suite": {
     "kit": "morphir/mep-wasm-host-kit",
     "kitVersion": "0.1.0-draft.1",
-    "contract": { "id": "morphir/mep-wasm-execution-profiles", "version": "0.1.0-draft.1" },
+    "contract": { "id": "morphir/mep-wasm-execution-profiles", "version": "0.1.0-draft.2" },
     "corpus": { "sha256": "4444444444444444444444444444444444444444444444444444444444444444" },
     "deadlineMarginSeconds": 2
   },

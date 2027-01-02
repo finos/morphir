@@ -1,6 +1,6 @@
 {
   "contract": "morphir/mep-wasm-execution-profiles",
-  "version": "0.1.0-draft.1",
+  "version": "0.1.0-draft.2",
   "handleExport": { "name": "handle", "params": [], "results": ["i32"] },
   "statuses": {
     "required": "Every host runs the profile.",
@@ -120,8 +120,9 @@
     "memoryCeilingBytes": 268435456,
     "memoryCeilingScope": "each-linear-memory",
     "kernelMemoryCeilingBytes": 268435456,
-    "instructionBudget": { "session": 5000000000, "probe": 1000000000 },
+    "instructionBudget": { "session": 50000000000, "probe": 1000000000 },
     "instructionBudgetUnit": "engine-defined",
+    "instructionBudgetRule": "A metering host applies the number as it is, in the unit of its own engine. It does not convert it to or from the unit of another engine.",
     "requiredForQualification": ["memoryCeiling", "callDeadline"],
     "optionalForQualification": ["instructionBudget"]
   },
@@ -189,7 +190,7 @@
       { "name": "--request-bytes", "default": 6291456 },
       { "name": "--response-bytes", "default": 16777216 },
       { "name": "--call-ms", "default": { "extism-kernel-v1": 30000, "morphir-bytes-v1": 10000 } },
-      { "name": "--instructions", "default": 5000000000, "range": [1, 9007199254740991] },
+      { "name": "--instructions", "default": 50000000000, "range": [1, 9007199254740991] },
       { "name": "--memory-pages", "default": 4096, "note": "The ceiling of the guest's memory. A host whose engine has one limit for every memory of a session applies it to the Extism kernel's memory too." },
       { "name": "--json", "flag": true },
       { "name": "--help", "flag": true }

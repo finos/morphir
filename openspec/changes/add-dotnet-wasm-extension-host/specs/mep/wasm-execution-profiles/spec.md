@@ -300,7 +300,7 @@ Each `handle` call SHALL have a deadline of 30 seconds for `extism-kernel-v1` an
 - **THEN** the call stops at its deadline, the outcome is `deadline` and the instance is discarded
 
 ### Requirement: Instruction budget where the engine meters
-Where a host's engine meters execution, the host SHALL apply a per-call budget of 5,000,000,000 units, and SHALL fail an exhausted call with `extension.budget_exhausted`. The unit is engine-defined. A host SHALL report which bounds it enforced and the engine that enforced them.
+Where a host's engine meters execution, the host SHALL apply a per-call budget of 50,000,000,000 units, and SHALL fail an exhausted call with `extension.budget_exhausted`. The unit is engine-defined, and the host SHALL apply the number in the unit of its own engine without converting it. A host SHALL report which bounds it enforced and the engine that enforced them.
 
 #### Scenario: Budget exhausted
 - **WHEN** a guest runs past its per-call budget on a metering engine

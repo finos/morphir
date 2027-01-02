@@ -15,7 +15,7 @@ implementers.
 
 The authority is the contract
 [`spec/mep/wasm-execution-profiles.md`](https://github.com/finos/morphir/blob/main/spec/mep/wasm-execution-profiles.md),
-`morphir/mep-wasm-execution-profiles` version `0.1.0-draft.1`, with its rules as
+`morphir/mep-wasm-execution-profiles` version `0.1.0-draft.2`, with its rules as
 data in
 [`wasm-execution-profiles.json`](https://github.com/finos/morphir/blob/main/spec/mep/wasm-execution-profiles.json).
 When this page and the contract differ, the contract is right. The profiles add
@@ -180,10 +180,11 @@ random bytes.
 | --- | --- | --- |
 | Memory ceiling | 256 MiB for each linear memory. The Extism kernel's own memory has a separate 256 MiB ceiling | Growth is not granted |
 | Call deadline | 30 seconds for `extism-kernel-v1`, 10 seconds for `morphir-bytes-v1` | The host stops the guest, discards the instance and ends the session with outcome `deadline` |
-| Instruction budget | 5,000,000,000 units per call | The session fails with `extension.budget_exhausted` |
+| Instruction budget | 50,000,000,000 units per call | The session fails with `extension.budget_exhausted` |
 
 The budget unit is defined by each engine, so it guards against a busy loop and
-is not a measure of cost. An engine that does not meter applies no budget and
+is not a measure of cost. A host applies the number in the unit of its own
+engine and does not convert it. An engine that does not meter applies no budget and
 says so. A host must enforce the memory ceiling and the call deadline to
 qualify.
 

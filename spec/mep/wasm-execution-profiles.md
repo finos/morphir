@@ -2,7 +2,9 @@
 
 This document defines how a Morphir host runs an extension that is a WebAssembly module. It covers the two ABI profiles a module can have, how MEP messages cross the module boundary, what a guest may reach, how a host bounds and stops a guest, how failures are named, and the worker mode through which a runner qualifies a host.
 
-The contract is `morphir/mep-wasm-execution-profiles`, version **`0.1.0-draft.1`**. [`wasm-execution-profiles.json`](wasm-execution-profiles.json) holds the same rules as data. When the two differ, the JSON file is correct and this document has a bug; `tools/check-wasm-host-kit.ts` fails when this document leaves out an import, a code, a bound, a policy value or a worker argument of the JSON. The contract adds no MEP method and no IR version. It records what the MoonBit worker host implements and what the published guests rely on, so that a second host has rules to implement and a guest built once runs the same way under each.
+The contract is `morphir/mep-wasm-execution-profiles`, version **`0.1.0-draft.2`**. [`wasm-execution-profiles.json`](wasm-execution-profiles.json) holds the same rules as data. When the two differ, the JSON file is correct and this document has a bug; `tools/check-wasm-host-kit.ts` fails when this document leaves out an import, a code, a bound, a policy value or a worker argument of the JSON. The contract adds no MEP method and no IR version. It records what the MoonBit worker host implements and what the published guests rely on, so that a second host has rules to implement and a guest built once runs the same way under each.
+
+Version `0.1.0-draft.2` raises the default instruction budget of a session from 5,000,000,000 to 50,000,000,000 units and states that a host does not convert the number ([#1230](https://github.com/finos/morphir/issues/1230)). Nothing else differs from `0.1.0-draft.1`.
 
 A profile is independent of the MEP version a session negotiates. A guest of either profile can speak MEP `0.1` or `0.2.0-draft.1`.
 
@@ -240,9 +242,9 @@ The host functions and WASI above, as the JSON's `policy` object states them. Ea
 | --- | --- | --- |
 | Memory ceiling | 256 MiB for each linear memory, including a memory that declares no maximum or a larger one. The Extism kernel's memory has its own ceiling of 256 MiB | Growth is not granted. The memory rules below say when that fails the session |
 | Call deadline | 30 seconds for `extism-kernel-v1`, 10 seconds for `morphir-bytes-v1`, inside any session deadline | The host stops the guest, discards the instance and ends the session with outcome `deadline`. Time in host functions counts |
-| Instruction budget | 5,000,000,000 units per call in a `session`; 1,000,000,000 for a `probe` | The session fails with `budget-exhausted` |
+| Instruction budget | 50,000,000,000 units per call in a `session`; 1,000,000,000 for a `probe` | The session fails with `budget-exhausted` |
 
-The budget unit is engine-defined. The same number is not the same amount of work under two engines, so the budget guards against a busy loop and is not a portable measure of cost. A host whose engine does not meter applies no budget and says so. A host reports which bounds it enforces and the engine that enforces them, and cannot qualify without the memory ceiling and the call deadline.
+The budget unit is engine-defined. The same number is not the same amount of work under two engines, so the budget guards against a busy loop and is not a portable measure of cost. A metering host applies the number as it is, in the unit of its own engine, and does not convert it. The default is therefore high enough for a correct large call on each engine measured so far: the published Avro and OpenAPI backends use 6.2 to 6.5 billion units under Extism 1.42.0, and 14.8 to 15.2 billion units of Wasmtime fuel in the .NET host, for the Liquidity Coverage Ratio example. On an engine that runs a busy loop slowly, the call deadline can stop the loop before the budget does. A host whose engine does not meter applies no budget and says so. A host reports which bounds it enforces and the engine that enforces them, and cannot qualify without the memory ceiling and the call deadline.
 
 The memory rules:
 
@@ -297,7 +299,7 @@ A runner qualifies a host through `<host> extension worker`. stdout carries only
 | `--request-bytes` | No | 6291456 (6 MiB) |
 | `--response-bytes` | No | 16777216 (16 MiB) |
 | `--call-ms` | No | 30000 for `extism-kernel-v1`, 10000 for `morphir-bytes-v1` |
-| `--instructions` | No | 5,000,000,000. An integer from 1 to 9007199254740991 |
+| `--instructions` | No | 50,000,000,000. An integer from 1 to 9007199254740991 |
 | `--memory-pages` | No | 4096, the 256 MiB ceiling. It sets the ceiling of the guest's memory |
 | `--json` | No | A flag: write the report as JSON lines |
 | `--help` | No | A flag: write the help to stdout and serve nothing |

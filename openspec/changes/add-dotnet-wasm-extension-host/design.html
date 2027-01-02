@@ -106,7 +106,7 @@ svg .ok { stroke: var(--ok); } svg .stop { stroke: var(--stop); }
 <p class="stage">Before the journey starts</p>
 <h3 id="prof-1">PROF-1. Write the profile contract once, in this repository, from what MoonBit already does</h3>
 <p>The .NET host needs rules to implement. They exist today as MoonBit source and one MoonBit spec. If .NET copied them into its own spec, a third description would start to drift, and the Rust host shows that drift is already real.</p>
-<p>The contract therefore lives here as <code>mep/wasm-execution-profiles</code>, version <code>0.1.0-draft.1</code>. It states MoonBit's observable rules in host-neutral terms and fixes <code>morphir_get_workspace_info</code> as <code>() -&gt; i64</code>, the signature the SDK that builds the guests uses. MoonBit's spec keeps what is specific to MoonBit: worker processes, Node threads and Web Workers.</p>
+<p>The contract therefore lives here as <code>mep/wasm-execution-profiles</code>, version <code>0.1.0-draft.1</code> (now <code>0.1.0-draft.2</code>, which raises the instruction budget, see MEP-1). It states MoonBit's observable rules in host-neutral terms and fixes <code>morphir_get_workspace_info</code> as <code>() -&gt; i64</code>, the signature the SDK that builds the guests uses. MoonBit's spec keeps what is specific to MoonBit: worker processes, Node threads and Web Workers.</p>
 <p><em>Alternatives.</em> Specify only in morphir-dotnet: fastest, but it leaves the parent documents naming profiles nobody defines. Move MoonBit's spec here unchanged: it mixes shared rules with MoonBit's process model, and the .NET host deliberately differs on that (see ENG-1).</p>
 
 <p class="stage">Stage 1. The host opens the file</p>
@@ -185,7 +185,7 @@ svg .ok { stroke: var(--ok); } svg .stop { stroke: var(--stop); }
 <h3 id="mep-1">MEP-1. The .NET host speaks the MEP 0.2 line only</h3>
 <p>On 9 November 2026 the maintainer decided that MEP <code>0.1</code> is not supported: the hosts have no users on it, and carrying two protocol versions costs more than it returns. The .NET host offers versions of the <code>0.2</code> line and does not offer, bridge or test <code>0.1</code>. Three things follow here.</p>
 <ul>
-<li>There is one instruction budget, 5,000,000,000. The MoonBit host also has 1,000,000,000 for <code>0.1</code> sessions; the contract no longer carries it.</li>
+<li>There is one instruction budget, 50,000,000,000. It was 5,000,000,000 until contract version <code>0.1.0-draft.2</code>: the published Avro and OpenAPI backends need about 15,000,000,000 units of Wasmtime fuel for the Liquidity Coverage Ratio example (<a href="https://github.com/finos/morphir/issues/1230">#1230</a>). The MoonBit host also has 1,000,000,000 for <code>0.1</code> sessions; the contract no longer carries it.</li>
 <li>The guest for sessions is Python <code>0.6.0</code>. Python <code>0.4.2</code> answers <code>0.1</code> only.</li>
 <li>The host's <code>morphir.initialize</code> carries a model transport offer. Measured on the pinned bundles (Python <code>0.6.0</code>, Avro <code>0.4.0</code>, OpenAPI <code>0.5.0</code>, Rust <code>0.4.0</code>): each answers <code>0.2.0-draft.1</code> only to a request that has one. To a bare <code>0.2.0-draft.1</code> request each replies with error -32011, and the message wrongly says the extension supports only <code>0.1</code>.</li>
 </ul>
@@ -235,19 +235,19 @@ svg .ok { stroke: var(--ok); } svg .stop { stroke: var(--stop); }
 <figure>
 <svg viewBox="0 0 760 170" role="img" aria-labelledby="bnd-title bnd-desc">
 <title id="bnd-title">What stops a call</title>
-<desc id="bnd-desc">A timeline of one handle call. The instruction budget stops a busy loop early. The deadline stops a guest that is slow or blocked in a host call. Cancellation can arrive at any time. The memory ceiling refuses growth without stopping the call.</desc>
+<desc id="bnd-desc">A timeline of one handle call. The instruction budget stops a busy loop that runs past it. The deadline stops a guest that is slow, blocked in a host call, or still busy at 30 seconds. Cancellation can arrive at any time. The memory ceiling refuses growth without stopping the call.</desc>
 <path class="edge" d="M40 60h680"/><text x="40" y="45">handle starts</text><text x="720" y="45" text-anchor="end">30 s</text>
 <path class="edge stop" d="M250 40v40"/><text x="250" y="100" text-anchor="middle">budget exhausted</text><text class="small" x="250" y="117" text-anchor="middle">extension.budget_exhausted</text>
 <path class="edge stop" d="M720 40v40"/><text x="716" y="100" text-anchor="end">deadline</text><text class="small" x="716" y="117" text-anchor="end">outcome deadline</text>
 <path class="edge stop" d="M470 40v40"/><text x="470" y="100" text-anchor="middle">Ctrl+C</text><text class="small" x="470" y="117" text-anchor="middle">outcome cancelled, exit 130</text>
 <text class="small" x="40" y="150">Memory ceiling: growth returns -1 at any time. The call continues unless the guest gives up.</text>
 </svg>
-<figcaption>Figure 3. A busy loop ends at the budget. Measured on one ARM64 machine, a tight loop uses about 1,000,000,000 units a second, so the default budget ends it after about 5 seconds. The deadline is for a guest that is slow without being busy.</figcaption>
+<figcaption>Figure 3. A busy loop ends at the budget or at the deadline, whichever comes first. Measured on one ARM64 machine, a tight loop uses about 1,000,000,000 units a second, so there the 30 second deadline ends it before the default budget does. The deadline is also for a guest that is slow without being busy.</figcaption>
 </figure>
 <div class="table-wrap"><table>
 <thead><tr><th>Bound</th><th>Mechanism</th><th>Engine signal</th><th>Reported as</th></tr></thead>
 <tbody>
-<tr><td>Instruction budget</td><td>Fuel set before each call: 5,000,000,000</td><td>Out-of-fuel trap</td><td><code>extension.budget_exhausted</code></td></tr>
+<tr><td>Instruction budget</td><td>Fuel set before each call: 50,000,000,000</td><td>Out-of-fuel trap</td><td><code>extension.budget_exhausted</code></td></tr>
 <tr><td>Call deadline</td><td>Epoch deadline set before each call: 30 s</td><td>Interrupt trap</td><td>outcome <code>deadline</code></td></tr>
 <tr><td>Cancellation</td><td>The cancellation handler moves the epoch deadline to now</td><td>Interrupt trap</td><td>outcome <code>cancelled</code></td></tr>
 <tr><td>Memory ceiling</td><td>Store limit of 256 MiB per memory</td><td>Growth returns -1</td><td>See BND-2</td></tr>

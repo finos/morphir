@@ -195,7 +195,7 @@ test("a runaway case under the default budget must let the deadline win on a met
 	expect(named(defaultBudget, message)).toBe(true);
 	const tooLarge = failuresAfter((kit) => {
 		const small = caseNamed(kit, "bounds/small-budget");
-		if (small?.worker) small.worker.instructions = 5_000_000_000;
+		if (small?.worker) small.worker.instructions = 50_000_000_000;
 	});
 	expect(named(tooLarge, "worker.instructions must be a positive integer below the --instructions default")).toBe(true);
 	expect(caseNamed(input.kit, "bounds/small-budget")?.worker?.instructions).toBe(1_000_000);
@@ -205,7 +205,7 @@ test("the document states every import, code, bound, policy value and worker arg
 	expect(documentProblems(input.contract, input.document)).toEqual([]);
 	const without = (text: string) => input.document.split(text).join("");
 	expect(documentProblems(input.contract, without("`extension.worker_runtime_mismatch`"))).toContain("the document does not mention the refusal code `extension.worker_runtime_mismatch`");
-	expect(documentProblems(input.contract, without("5,000,000,000"))).toContain("the document does not state the session instruction budget, 5000000000");
+	expect(documentProblems(input.contract, without("50,000,000,000"))).toContain("the document does not state the session instruction budget, 50000000000");
 	expect(documentProblems(input.contract, input.document.replace("| `var.storeBytes` | `1048576` |", "| `var.storeBytes` | `1048575` |"))).toContain(
 		"the document has no line with `var.storeBytes` and `1048576`",
 	);
